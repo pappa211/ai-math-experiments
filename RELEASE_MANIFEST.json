@@ -1,21 +1,27 @@
 {
-  "status": "REVIEWED_REPRODUCED_SYNTHESIS",
-  "edition": "TUZA-1-26-2026-11-17",
-  "archive_baseline": "e04d2b5d3a9eeb6f01f3724acc30607f7274bd62",
-  "paper": "papers/tuza-1-26-synthesis/main.pdf",
-  "paper_pages": 398,
-  "canonical_source": "papers/tuza-1-26-synthesis/manuscript.md",
-  "claim_ledger": "papers/tuza-1-26-synthesis/CLAIM_LEDGER.json",
-  "claims": 638,
-  "formal_correspondence_names": 85,
-  "content_sha256": "a8d76761fb6634729910a108bc1395f8b94a7794cf31a11fe0f8e2067debb500",
-  "independent_publication_review": "verification/tuza-1-26/PUBLICATION_REVIEW.md",
-  "verification": "verification/tuza-1-26/RELEASE_VERIFICATION.json",
-  "programme_state": "PAUSED; unrestricted Tuza and universal CS unresolved",
-  "historical_release_records": [
-    "verification/tuza-20-26/release-at-4b72b6d/",
-    "verification/tuza-1-26/release-at-e04d2b5/"
-  ],
-  "trust_boundary": "Internal AI mathematical/reproduction/layout reviews with explicit coverage. Fresh source compilation with cached pinned dependencies, not cold rebuild or separate kernel. No external human peer review or priority certification.",
-  "inventory_policy": "FILES excludes itself; RELEASE_FILES excludes both inventories. Release metadata does not hash inventories or itself."
+  "edition": "TUZA-29 and the TUZA-29A/29B paper",
+  "archive_baseline": "08626afa92cf8f3194a5d7f2b03c32e7ab925b02",
+  "campaign_index": "TUZA_29_ARCHIVE.md",
+  "source_manifest": "problems/TUZA-29-SOURCE_MANIFEST.json",
+  "source_manifest_sha256": "a083f78ce9a9d06e12230435d128f2a73c4d51baa66e3909233ed0028c3ec384",
+  "dispositions": {
+    "excluded": 63,
+    "sanitized": 219,
+    "retained": 529
+  },
+  "original_project": "problems/TUZA-29",
+  "paper": "papers/tuza-overlap-three/main.pdf",
+  "paper_pages": 21,
+  "paper_sha256": "b9588b838358c3d192482db0cca5f80bd6247b813f9cdf41b07dcd67c19850ff",
+  "canonical_source": "papers/tuza-overlap-three/main.md",
+  "standalone_zip": "verification/tuza-29/distribution/tuza-overlap-three-v1.zip",
+  "standalone_sha256": "97949e829f177bd142a941aa6fc1ae4c0e8fbd0b2364012581d3c709dae2fdc7",
+  "shared_files": 137,
+  "verification": "verification/tuza-29/README.md",
+  "evidence_manifest": "verification/tuza-29/SHA256SUMS",
+  "evidence_manifest_sha256": "586590903fc1d4b5c50c04c9be4d0f7b150668373c680ef89958f21d929aef53",
+  "trust_boundary": "Fresh Lean replays with pinned dependencies and bounded computations. Historical evidence, ordinary arguments and drafts have individual scopes. No human peer review or priority claim.",
+  "programme_state": "TUZA-29 paused. Unrestricted Tuza remains unresolved in this work.",
+  "historical_release_records": "verification/tuza-29/release-at-08626af/",
+  "inventory_policy": "FILES excludes itself. RELEASE_FILES covers changes except the two root checksum lists. The edition manifest covers both scientific trees, their evidence and navigation except the manifest itself. This metadata hashes neither itself nor the two root lists."
 }

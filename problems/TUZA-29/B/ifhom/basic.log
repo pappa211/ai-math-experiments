@@ -1,0 +1,6 @@
+Graph with 4 nodes and 6 edges (3, (2, 1, [1, 6, 15, 12]))
+Graph with 5 nodes and 10 edges (4, (3, 6, [1, 10, 45, 90, 60]))
+Graph with 6 nodes and 15 edges (5, (4, 46, [1, 15, 105, 375, 630, 360]))
+Graph named 'Petersen Graph' with 10 nodes and 15 edges (6, (6, 0, [1, 15, 105, 445, 1245, 2346, 2915]))
+Graph named 'complete_bipartite_graph(4, 4)' with 8 nodes and 16 edges (4, (4, 0, [1, 16, 120, 528, 1392]))
+Graph with 7 nodes and 21 edges (6, (5, 380, [1, 21, 210, 1155, 3465, 5040, 2520]))

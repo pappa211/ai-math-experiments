@@ -1,0 +1,13 @@
+100 Counter({'tested': 104, 'graphs': 45}) 0.02
+200 Counter({'tested': 823, 'graphs': 124}) 0.02
+300 Counter({'tested': 909, 'graphs': 169}) 0.03
+400 Counter({'tested': 994, 'graphs': 235}) 0.03
+500 Counter({'tested': 1204, 'graphs': 308}) 0.03
+600 Counter({'tested': 1508, 'graphs': 374}) 0.04
+700 Counter({'tested': 1793, 'graphs': 446}) 0.04
+800 Counter({'tested': 2948, 'graphs': 529}) 0.05
+900 Counter({'tested': 3688, 'graphs': 600}) 0.06
+1000 Counter({'tested': 5220, 'graphs': 682}) 0.08
+1100 Counter({'tested': 8847, 'graphs': 772}) 0.12
+1200 Counter({'tested': 14943, 'graphs': 870}) 0.2
+done Counter({'tested': 17749, 'graphs': 918}) 0.26

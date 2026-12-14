@@ -1,0 +1,7 @@
+# Labels with a prescribed outgoing side
+
+Fix a minimum cover C and seek one distinct triangle at each label c. Use one of its two other sides u(c) outside C, and call the other v(c). Ask that u and v be separately injective and that there be no cycles in the incidence graph of selected triangles and all their sides. At any resource there can then be at most two incidences. Suppression of the side vertices gives an induced forest as desired. Each tree of such an assignment can be grown starting at an unbought root v, and adding one label and one unbought side at each step.
+
+The stronger choice without any all-purchased triangle is false for families omitting some triples. In the bit order of lexicographic pairs and triples on seven points, C=1107532 and H=17145663487. U is a complete bipartite graph with banks 034 and 1256. Each of the 27 triples in H is private or all purchased. A direct search finds τ=9, member criticality, and no assignment using only private rows even at load two. A labelled forest does exist using all-purchased rows.
+
+The generator make.py adapts the positive-clause search of B/forest/label.cpp. After running make.py compile dir.cpp as scratch/directed and run run.py 7. Exit 1 here means a witness. A separate finite checker check.py records this witness without depending on coverage of the generating search. The graph-only samples from graph.cpp completed 30,000 trials at n=8 with no failure. The n=9 and n=10 jobs timed out. Failure on an incomplete family leaves open the same question for actual graphs.

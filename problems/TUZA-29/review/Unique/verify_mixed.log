@@ -1,0 +1,8 @@
+step 1 packing 4 triangle [0, 3, 4]
+step 2 packing 1 triangle [0, 5, 8]
+step 4 packing 2 triangle [0, 9, 16]
+step 8 packing 1 triangle [0, 17, 33]
+step 9 packing 2 triangle [0, 3, 18]
+step 13 packing 1 triangle [0, 18, 27]
+step 15 packing 2 triangle [0, 26, 31]
+step 16 packing 1 triangle [0, 30, 32]

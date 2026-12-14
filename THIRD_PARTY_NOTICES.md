@@ -80,3 +80,13 @@ The small Ramsey graph6 record in TUZA-17 is retained as scientific data with it
 Downloaded external papers and full-text extracts are not redistributed. The external verification package associated with DOI [10.5281/zenodo.24047493](https://doi.org/10.5281/zenodo.24047493) permits local verification but requires permission for redistribution of its programs, certificates and data. Those materials are excluded; this archive retains project-authored analysis, factual bibliography, intake hashes and links. Its historical replay is not a fresh public-only replay. The final ordinary four-branch replacement does not depend on redistribution of that package.
 
 Native Lean/Mathlib dependencies and caches are not vendored. Existing third-party notices, mathematical attribution, AI contribution disclosures and the repository license remain in force. No new external author or endorsement is asserted.
+
+## Tuza’s conjecture under local multiplicity bounds
+
+The [licensing notes](verification/tuza-overlap-three/NOTICES.md) identify the graph foundations, the Lean checker authors and license, embedded mathematical fonts, pinned dependencies and external references. The original repository license and all earlier notices remain in effect. The Lean toolchain, package checkouts, external papers and dependency caches are excluded.
+
+## TUZA-29 scientific archive
+
+The [original research project](problems/TUZA-29/) and the [later formalization](problems/TUZA-29A/) share [graph foundations](problems/TUZA-01/lean/Tuza/) and dependency revisions. The [exact-module adapter](verification/tuza-29/ReplayExact.lean) is the [earlier TUZA-06 adapter](problems/TUZA-06/lean/tools/ReplayExact.lean), using Lean’s checker API. The Lean checker credits and [Apache 2.0 notice](verification/tuza-overlap-three/LEAN_TOOL_LICENSE.txt) above apply here as well. See the [research lock](problems/TUZA-29/lake-manifest.json) for external packages.
+
+The [background](problems/TUZA-29/BACKGROUND.md) and individual mathematical notes identify external results used for comparison or as inputs. The [NetworkX graph atlas](https://networkx.org/documentation/stable/reference/generated/networkx.generators.atlas.graph_atlas_g.html) supplies small graphs for exploratory calculations. The [converter and digest](problems/TUZA-29/proof/DensityCritic/ATLAS.md) identify the seven-vertex input. Obtain the atlas through NetworkX. External works, datasets, software and fonts retain their respective rights. This edition includes research code and calculated results, with no dependency checkouts or external article copies.

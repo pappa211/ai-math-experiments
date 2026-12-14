@@ -1,0 +1,43 @@
+# Half a unit per private side
+
+TUZA-29 • ordinary argument • pending independent review
+
+Use a family F of distinct three-point subsets, each row using the three unordered pairs on its points as sides. Require that no row belongs to a four-clique in the pair shadow of the family. Each side occurs in at most three rows. Let P be any maximum packing of p side-disjoint rows. A side of a packed row is **private** here if that row is the only row of F on the side. This differs from a private alternative, which itself is another row meeting the packing on just one side. Mark any subset of private sides with at most two marks per owner. If the total number of marks is s then
+
+    τ(F) ≤ 2p − s/2.
+
+For a packed row with all three sides private one may instead omit it from the argument and cover it separately by one side. The variant for additional such rows whose sides have already been purchased externally is immediate.
+
+## Proof relative to the overlap-three construction
+
+Use [overlap3.md](../RainbowMax/overlap3.md), with the following modifications. No closure of F under triangles of its shadow is needed. Here are details for this transfer.
+
+An active owner has a private alternative on its base. Two alternatives on distinct sides would be compatible unless they share the same tip, which gives three rows on four points. Thus active owners have two spokes and an unmarked base. The shadow hypothesis implies the absence of three rows on four points and supplies every nonadjacency used in Section 3 of overlap3.md. In particular each free pair has common base endpoint x and common unique tip. The argument excluding both spokes of an owner from free pairs uses a purported four-clique on the common tip and the three base vertices, or on the central owner and a common neighbor, either containing an actual row. The projection three-cycle would itself give three rows on four points. All insertions in the free-pair proof are existing owners' chosen alternatives or already present rows. No row needs to be added using closure. Thus Section 3 applies directly under this shadow condition.
+
+Use A for the spokes of active owners. Every marked A vertex is isolated in the projection, since it occurs in no exterior row. Omit these marked sides permanently. Each gains one unit relative to buying all packed sides, against the usual half-unit target plus a half-unit improvement.
+
+The unmarked bare owners keep three ordinary slots of weight 1/3 and a forbidden triple. A bare owner with one mark omits that marked side permanently. Its two remaining sides become slots of weight 1/4 with a forbidden pair, so both may not be omitted. The total target is now 3/2 savings for this owner. A bare owner with two marks omits both and buys the remaining side. This supplies exactly the required two savings. Remove exterior rows already covered by these permanent purchases. These changes create no exterior obligation on any omitted side.
+
+## Cycles and weights
+
+Use the same initial projection, rerouting and exceptional-cycle reductions as in Sections 4 and 5 of overlap3.md. The projection contains unmarked A vertices of weight 1/2, ordinary single slots of weight 1/3, and the new single slots of weight 1/4. Initial bad cycles contain two slots and opposite-parity A runs. The same three tables give a baseline of one half per A plus one half. When both slots have weight 1/4, use just the absent state, buying both slots and leaving the required baseline. In the other cases a choice controls two newly releasable bases and gives one extra unit if selected. With two weight-1/3 terminals its target is 1/6. With one of each type its target is 1/12. It carries at most two slots, and at most one weight-1/4 slot. Discard any slot restriction rendered impossible by permanently bought slots.
+
+The propagation argument does not use slot weights. It controls the same last pairs of bases. The only new cycles requiring absorption are still a single choice and two A spokes. They cost and save as before. The absence of other cycle obstructions follows exactly as in overlap3.md. In particular any cycle with two single terminals and opposite-parity A runs would have been an original exceptional cycle, since a new cycle has a choice vertex.
+
+Use the odd and even A path reduction of Lemma 2 of overlap3.md with weights 1/3,1/4,1/6,1/12 for the four kinds of terminals. The remaining required contribution of a component with u vertices and e links is the sum of its weights less e/2. Positive components are singleton items with no links, or two single slots joined by one link, with at least one of weight 1/3. An internal conflict in the latter case would be a forbidden exceptional cycle. Each remaining item gives one unit upon selection. It has target 1/3 or 1/4 when a single slot. With up to two slots it has target 1/6 or 1/12, the latter whenever carrying any slot of a forbidden pair. No such item has two slots of forbidden pairs. A forbidden pair cannot collapse to one item, since its two weight-1/4 ends would have been contracted only at a nonpositive target or in an exceptional cycle settled by the absent state.
+
+## Modified final coloring
+
+Scale all targets by 12. The maximum-degree-two conflict graph now has items of targets 4,3,2,1 as just described. The forbidden slot sets are triples and disjoint pairs. The ordinary items have one slot and targets 4 or 3. The additional items carry at most two slots with targets 2 or 1, and any additional item carrying a slot of a forbidden pair has target 1. The aim is an independent set respecting the restrictions whose size times 12 meets the sum of the targets.
+
+Use the bond argument of Lemma 1 of overlap3.md. Relative to four units per item, reserve two units for each additional item, and one more unit at each item carrying a slot of a forbidden pair. This fits the surplus. A restriction involving two distinct items is binary. It is either a direct forbidden pair or a triple with a repeated additional item. All other restrictions are ternary.
+
+As in that lemma, the auxiliary multigraph on restrictions has an edge marked by each additional item belonging to two different restrictions. In a component with at least two edges discard a maximal matching of marks using at most half its edges, spending four units per discard from the two-unit reserves of the edge marks in that component. No discarded item is needed for any surviving restriction, and every edge mark of this component belongs to at most one surviving restriction. If the component consists of one edge and both endpoints are binary, at least one is a repeated-item triple since a mark cannot occur in two direct pairs. Discard the mark, paying from its two units and the two of a repeated item. If a ternary endpoint exists, prescribe its bond away from the mark and earmark two units of that mark for the bond.
+
+Each remaining direct forbidden pair has two separate endpoint units to charge its bond. Each remaining repeated-item binary restriction can charge its repeated item's two units. These funds are disjoint from the matching reserves, since a repeated item is not an edge mark. For each unprescribed ternary restriction choose any bond except a diagonal of a four-cycle component of the remaining conflict graph. As in Lemma 1, the bonds form a matching. The graph after adding them is subcubic. Every resulting four-clique component requires two diagonal bonds, hence consumes two separately funded bonds.
+
+If d items were discarded and c four-clique components appear, four units per discard and per four-clique are thereby available. Three-color the remaining components outside the four-cliques by the proof in Lemma 1. For n original items we obtain an independent set of size at least (n−d−c)/3, as each four-clique supplies one. Its twelvefold size reaches at least 4n−4d−4c, as required. Undoing the path and cycle reductions and applying the original cover verification proves the claimed bound under the stated shadow hypothesis.
+
+## A prepaid bare owner
+
+If a separate purchase has already paid one of the marked private sides of a bare owner with one or two marks, the cost in this argument (excluding that separate purchase) improves strictly. Indeed omit all that owner's marked sides from the local decision. Treat its remaining sides as ordinary terminals of weight 1/3 with no forbidden restriction. Their omission is safe as the row itself is already paid. The proof including the cycle reductions still applies, since unused slots need no bonds. For one mark this increases the target by 1/6, and for two by 1/3. Choosing such separate purchases at multiple bare owners works simultaneously.

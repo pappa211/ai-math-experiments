@@ -1,0 +1,14 @@
+atlas n 6 k 0 count 1
+PASS n=6 k=0 covers=1 feasibleNonempty=0 nodes=0 forced=0 selectionPrunes=0 calls=0
+atlas n 6 k 1 count 1
+PASS n=6 k=1 covers=1 feasibleNonempty=1 nodes=5 forced=0 selectionPrunes=4 calls=9
+atlas n 6 k 2 count 2
+PASS n=6 k=2 covers=2 feasibleNonempty=2 nodes=9 forced=0 selectionPrunes=7 calls=16
+atlas n 6 k 3 count 5
+PASS n=6 k=3 covers=5 feasibleNonempty=5 nodes=122 forced=8 selectionPrunes=84 calls=324
+atlas n 6 k 4 count 9
+PASS n=6 k=4 covers=9 feasibleNonempty=9 nodes=122 forced=24 selectionPrunes=76 calls=326
+atlas n 6 k 5 count 15
+PASS n=6 k=5 covers=15 feasibleNonempty=11 nodes=455 forced=152 selectionPrunes=251 calls=2044
+atlas n 6 k 6 count 21
+PASS n=6 k=6 covers=21 feasibleNonempty=11 nodes=241 forced=326 selectionPrunes=133 calls=1105

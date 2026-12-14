@@ -1,0 +1,3 @@
+Research/Cut.lean:60:2: warning: Try `simp at a` instead of `simpa using a`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`

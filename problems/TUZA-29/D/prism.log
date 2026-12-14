@@ -1,0 +1,2 @@
+{'q': 1, 'vertices': 18, 'edges': 52, 'triangles': 35, 'owners': 10, 'nu': 12, 'tau': 13, 'restricted': 21, 'local_tests': 55}
+{'q': 5, 'vertices': 78, 'edges': 252, 'triangles': 175, 'owners': 50, 'nu': 52, 'tau': 57, 'restricted': 105, 'local_tests': 1275}

@@ -1,0 +1,13 @@
+step 10000 {'free-general': 167, 'free-forest': 260, 'clique-general': 91, 'clique-forest': 175} 0.36
+step 20000 {'free-general': 664, 'free-forest': 1016, 'clique-general': 349, 'clique-forest': 680} 0.7
+step 30000 {'free-general': 1231, 'free-forest': 1845, 'clique-general': 662, 'clique-forest': 1152} 1.07
+step 40000 {'free-general': 2010, 'free-forest': 3084, 'clique-general': 1189, 'clique-forest': 2080} 1.55
+step 50000 {'free-general': 2855, 'free-forest': 3993, 'clique-general': 2162, 'clique-forest': 3156} 2.21
+step 60000 {'free-general': 3660, 'free-forest': 5200, 'clique-general': 2765, 'clique-forest': 4038} 2.73
+step 70000 {'free-general': 4667, 'free-forest': 6143, 'clique-general': 4604, 'clique-forest': 5747} 3.73
+step 80000 {'free-general': 5508, 'free-forest': 7381, 'clique-general': 5418, 'clique-forest': 6661} 4.4
+step 90000 {'free-general': 6433, 'free-forest': 7995, 'clique-general': 8170, 'clique-forest': 8759} 5.94
+step 100000 {'free-general': 7200, 'free-forest': 8721, 'clique-general': 10480, 'clique-forest': 10069} 7.72
+step 110000 {'free-general': 8195, 'free-forest': 9354, 'clique-general': 13589, 'clique-forest': 11763} 10.34
+step 120000 {'free-general': 8869, 'free-forest': 9620, 'clique-general': 18194, 'clique-forest': 13425} 16.92
+end 125279 {'free-general': 8993, 'free-forest': 9661, 'clique-general': 21267, 'clique-forest': 13627} 43.36

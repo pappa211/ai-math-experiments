@@ -1,0 +1,9 @@
+caps by size [(0, 1), (1, 13), (2, 78), (3, 234), (4, 234)]
+costs 3 [1, 1, 1, 3]
+costs 4 [2, 2, 2, 3, 6]
+apex: tau=35, max value=26+6=32, gap=3
+ordinary: tau=35, max value=30+5=35, gap=0; secant requests: 156
+point labels: [(0, 0, 1), (0, 1, 0), (0, 1, 1), (0, 1, 2), (1, 0, 0), (1, 0, 1), (1, 0, 2), (1, 1, 0), (1, 1, 1), (1, 1, 2), (1, 2, 0), (1, 2, 1), (1, 2, 2)]
+distinct-line matching at apex: [(0, 1), (2, 4), (3, 5), (6, 7), (8, 9), (10, 11)]
+packing size: 19
+glued family: points 289 tau 10115 nu 5491 all gaps 3

@@ -1,0 +1,31 @@
+12600 unused-pair graphs, 3183 maximum packings, none in J
+tau(H)=20 tau(J)=17
+tau(H - 012)=19
+tau(H - 014)=19
+tau(H - 017)=19
+tau(H - 019)=19
+tau(H - 024)=19
+tau(H - 025)=19
+tau(H - 036)=19
+tau(H - 049)=19
+3 misses: 117
+4 misses: 5832
+5 misses: 1129
+6 misses: 8878
+7 misses: 35338
+8 misses: 72627
+9 misses: 82720
+10 misses: 54369
+11 misses: 21586
+12 misses: 5072
+13 misses: 643
+14 misses: 49
+15 misses: 2
+patterns 1 nodes 69477 children 187816 short 0 long 118340 rotated 2449
+patterns 10 nodes 592332 children 1558754 short 0 long 966432 rotated 10948
+patterns 20 nodes 1428087 children 3687246 short 0 long 2259179 rotated 19270
+patterns 30 nodes 2048655 children 5270414 short 0 long 3221789 rotated 23228
+patterns 40 nodes 3057149 children 7746972 short 0 long 4689863 rotated 35337
+patterns 50 nodes 3857449 children 9723902 short 0 long 5866503 rotated 41005
+patterns 60 nodes 5579425 children 13650177 short 0 long 8070812 rotated 58287
+PASS

@@ -1,0 +1,23 @@
+12600 unused-pair graphs, 3183 maximum packings, none in J
+tau(H)=20 tau(J)=17
+tau(H - 012)=19
+tau(H - 014)=19
+tau(H - 017)=19
+tau(H - 019)=19
+tau(H - 024)=19
+tau(H - 025)=19
+tau(H - 036)=19
+tau(H - 049)=19
+3 misses: 117
+4 misses: 5832
+5 misses: 1129
+6 misses: 8878
+7 misses: 35338
+8 misses: 72627
+9 misses: 82720
+10 misses: 54369
+11 misses: 21586
+12 misses: 5072
+13 misses: 643
+14 misses: 49
+15 misses: 2

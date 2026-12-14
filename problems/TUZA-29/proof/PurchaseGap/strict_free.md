@@ -1,0 +1,21 @@
+# Saving at a heavy spoke with only free marks
+
+This is a further sufficient condition for a strict all-soft bound. Use the setting and terminology of [all_soft.md](all_soft.md). Assume every heavy spoke has its mate in no original designated pair, as in [prune.md](prune.md). Suppose some heavy spoke t has only free outgoing marks. Incoming paid contacts to t are allowed. Then one unit can be saved, giving a cover containing the bases of size at most 2|P|−1.
+
+Use the procedure of prune.md with one accounting change. At the initial heavy deletions keep t as an isolated available label for third-side use and omit its mate as usual. Set aside the triangles in which t occurs in a designated pair. During the procedure do not treat any other triangles as bought on account of t. In particular a contact closed by t still provides a designated pair and its helper t is still available when needed.
+
+All arguments for the remaining contacts apply. In detail, there is no new cycle. The only missing pairs beyond triangles with bought sides are those having t as designated endpoint. The geometric chord test in parity.md is unchanged since the two cycle vertices of a prospective chord are retained designated endpoints different from t. When using the second possibility in the opposite-slot argument of prune.md, the forced contact may be read in the original system as in the clarification to all_soft.md. Its sender is available by the surviving repeated contact. It cannot be t and neither can it be an omitted mate. Its owner and every cycle owner have both spokes available, since t is our only available singleton and it is isolated. Thus all purchased-and-removed pairs in the procedure still use their own units. No helper of a surviving good cycle has been lost.
+
+Consider the other designated endpoint v of a triangle set aside at t. It was originally marked by this triangle, since the mark at t is free or the paid contact is directed toward t. If v was itself heavy, it was bought in the initial purchases. Otherwise it has no outgoing contact left after setting aside these triangles.
+
+We check that such a v cannot be omitted unbought by the procedure. It is not an initially omitted heavy mate, nor an originally unmarked mate on a bad cycle. In the other possible omission it would be the mate s_j of an owner K_j in the opposite-slot argument of prune.md, where K_j sends the paid contact U_j to the opposite slot of cycle owner I_j. This contact and all the following comparisons may be taken in the original system. Recall the notation
+
+    I_j = x y_j a_j,       K_j = y_j y_(j+1) c_j,       s_j = y_(j+1) c_j.
+
+By the two possibilities for contacts on s_j proved there, an original contact marking s_j must repeat the paid closing side of U_j, and the opposing spoke is y_(j+1) a_j. Since the original mark of v was toward t or free with t, we obtain t=y_(j+1) a_j. But then t and y_(j+1) a_(j+1) form a designated pair closed by the packed spoke a_j a_(j+1) of the cycle, centered at a_j. This would put a paid outgoing mark on t, contrary to hypothesis.
+
+Consequently each such v is either bought or is still a sink of the final directed graph. Distinct remaining sinks belong to distinct tree components. Indeed each edge uses at least one outgoing arc and every vertex has at most one, so a connected component containing a sink is a tree with a unique sink. The isolated label t is in its own component. Thus the independent bipartite choices at the beginning of the balanced assignment have positive probability of omitting t and selecting every remaining such v. The subsequent propagation and odd-component assignment do not alter those choices.
+
+The one change in accounting retained one additional available label instead of buying t. The expected cost before repairing the set-aside triangles is therefore at most 2|P|−1/2, including the bases. If t was unselected and any set-aside triangle still requires payment, add t. This repair costs at most one and occurs with probability strictly less than one half by the event just proved. Hence the expected cost is strictly less than 2|P|. Integrality proves the saving.
+
+The proof does not control a heavy spoke whose outgoing marks include a paid contact. Its neighbor in such a contact need not be a sink, and the alternative closing spoke may be an omitted mate elsewhere.

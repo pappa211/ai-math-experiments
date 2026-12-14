@@ -1,0 +1,21 @@
+{
+  "status": "REVIEWED_REPRODUCED_SYNTHESIS",
+  "edition": "TUZA-1-26-2026-11-17",
+  "archive_baseline": "e04d2b5d3a9eeb6f01f3724acc30607f7274bd62",
+  "paper": "papers/tuza-1-26-synthesis/main.pdf",
+  "paper_pages": 398,
+  "canonical_source": "papers/tuza-1-26-synthesis/manuscript.md",
+  "claim_ledger": "papers/tuza-1-26-synthesis/CLAIM_LEDGER.json",
+  "claims": 638,
+  "formal_correspondence_names": 85,
+  "content_sha256": "a8d76761fb6634729910a108bc1395f8b94a7794cf31a11fe0f8e2067debb500",
+  "independent_publication_review": "verification/tuza-1-26/PUBLICATION_REVIEW.md",
+  "verification": "verification/tuza-1-26/RELEASE_VERIFICATION.json",
+  "programme_state": "PAUSED; unrestricted Tuza and universal CS unresolved",
+  "historical_release_records": [
+    "verification/tuza-20-26/release-at-4b72b6d/",
+    "verification/tuza-1-26/release-at-e04d2b5/"
+  ],
+  "trust_boundary": "Internal AI mathematical/reproduction/layout reviews with explicit coverage. Fresh source compilation with cached pinned dependencies, not cold rebuild or separate kernel. No external human peer review or priority certification.",
+  "inventory_policy": "FILES excludes itself; RELEASE_FILES excludes both inventories. Release metadata does not hash inventories or itself."
+}

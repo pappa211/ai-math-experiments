@@ -1,0 +1,47 @@
+# A compulsory-side restriction inside a triangle residual
+
+Ordinary calculation. Assumptions and notation for H are as in double.md, including its proposed conclusion. Let T be a member, J=H−T, n=h−1. Let G be any critical restriction of J of the same cost 2n−1. Its rank is n by the inequality on proper subfamilies.
+
+Assume there is a compulsory side z=ab in G, that is, every G maximum uses z. Then the following conclusions hold.
+
+* Put R=G−z, deleting all members containing the side z. This is a tight union of blocks of rank n−1. All its blocks are on at most five points.
+* Each z-page abs in G has at least one of its legs as,bs in R. Call the R blocks containing any such legs active. There are at most four active blocks. Their union with the z-pages forms the only component of G which is not a tight block. It has rank at most nine.
+* For each active block D let c(D) be the number of simultaneous purchases available in a minimum cover at its unique point of {a,b}. Then the number of z-pages in G is exactly one plus the sum of these capacities. Each active block contains page legs from at least c(D)+1 different pages.
+
+No exclusion of the case of a compulsory side follows from these bounds. Other blocks of R and further members of J are not counted in the bound on the active component.
+
+## Capacities and matching
+
+Deleting z reduces rank by one, since one can remove the z-page from a maximum. The inequality and restoration by z give cost 2n−2. Thus R has the block description. If abs is a G page with both legs outside the R shadow, then R lies in H−T−abs, contrary to double.md. Each page uses at most one side in any one block, since a block would otherwise contain ab.
+
+A minimum cover in a complete four-set can buy any one incident side but not two. At a cone leaf the same rule holds, and at the apex of a cone with 2r+1 leaves the capacity is 2r. This follows by the omitted-spoke count in B/canonical-lift.md. On five points any two incident sides can be bought, whereas buying three leaves only one purchase for the four points off the terminal, which induce at least three faces. Thus the capacity is exactly two.
+
+Assigning a page to a block containing one of its legs means asking the block to pay for that leg. The legs requested from different pages are distinct. A set of pages fits into an optimum R cover exactly when the pages can be assigned to active blocks within their capacities. The full list does not fit, and every proper sublist fits by criticality at a removed page. Apply the bipartite matching theorem to pages against c(D) copies of each block D. The only possible deficient set is all pages, and the deficiency is exactly one. This proves the count. Furthermore, deleting all pages incident to a fixed active D leaves a list which fits using only other blocks. Subtracting gives at least c(D)+1 pages incident to D. All active blocks are joined to the common z-page family. Any two blocks at opposite endpoints can share at most one page by their one-point intersection bound, and two at the same endpoint share none.
+
+## Excluding large cones
+
+A block of R meets at most one point of T. Suppose a cone has at least five leaves. A lid means a member of J on three leaves. If there is no lid, take two disjoint leaf pairs outside T. Each has a J page with an outside point as tip by minimum multiplicity in H. They have no common side and may be appended together to a maximum of R. In fact the two forbidden rim pairs can be avoided simultaneously. Every other block can see at most one leg in total, since different used legs would put two distinct cone leaves there. This contradicts the rank of J.
+
+Let L be a lid. A cone maximum avoiding its three sides exists by exposing a leaf of L and pairing its other two leaves to distinct outside leaves. Every G page through z must interfere with appending this lid to an R maximum. Thus every such page has a leg in this cone, and that leg is either a side of L or is used by every cone maximum avoiding L. Otherwise the other blocks can avoid the single required leg if any, and one could append L and the page. In particular L itself does not use z since the entire cone shadow is in R. Every page thus has a leg through the same endpoint of z in the cone. The list of these legs cannot all be purchased by a cone optimum.
+
+Any rim not in L can be avoided along with L by exposing its endpoint in L if present, then matching the other two leaves of L to outside leaves. For a rim with both endpoints outside L, match them to two leaves of L and expose the third. Any spoke to a leaf of L can also be avoided. A spoke to a leaf outside L can be avoided with seven or more leaves by exposing that leaf, matching the three leaves of L outwards and pairing the rest. Thus the only possible compulsory legs besides L's sides are the two outside spokes in a five-leaf cone. These two are affordable together at the apex, and at each outside leaf only one is involved. Consequently the common endpoint must be a leaf belonging to L, and both L rims from this endpoint must be used by G pages. This would force every lid to be on the same three points. Hence L is the unique lid.
+
+Choose a leaf i outside L and outside T and a leaf j of L outside T. Another member on ij lies in J and by uniqueness of the lid has a tip outside the cone. Its single old rim can be avoided along with L, and in each other block at most one side needs to be avoided. Thus we can append both members, impossible. This excludes large cones.
+
+## Bounding the number of active blocks
+
+There exists a member W in J avoiding z which is not on the point set of any R block. Indeed J admits a maximum avoiding z by the mixed extension transfer. All possible completions on any of the four- or five-point supports would preserve total rank n−1.
+
+For each G page abs some one of its legs must interfere with W. Precisely, either the leg equals a W side or both are in one R block and cannot be avoided together by a maximum of that block. Otherwise W and the page could be appended together. For counting, assign each page to a block of one such interference. In the case of equality at a leg not supported by R, assign it to the block of the opposite leg which exists by double.md. This assignment is not assumed to obey capacities.
+
+First suppose W uses neither endpoint of z. For each endpoint at most one block through that endpoint contains a W side. Two such blocks would share both the endpoint and a common point of the W sides. All assignments are to these at most two blocks. A further active block would have to interact with at least two of these on the opposite side, since it is incident to at least two pages and can share only one page with any given opposite block. This is impossible.
+
+Otherwise write W=axy. Let the A blocks be the blocks of R through a which contain ax or ay. There are at most two. Every assignment to the a side must be to one of these blocks. Indeed bare equality can occur only at ax or ay, in which case it is assigned on the b side. A block containing a and xy would contain all of W.
+
+Suppose first that no block through b contains xy. Any assignment to a b block must be via bare equality at ax or ay. Thus the number of distinct recipient blocks is at most two in total, one for each of x,y. Any active nonrecipient must have two distinct recipients at the opposite endpoint. If there is such a nonrecipient, both recipients are on the same side. When both are b blocks they can receive at most two pages in total, impossible by the total count. When both are A blocks, each can receive at most c(D)+1 pages. Indeed at a cone apex there are only c(D)+1 spokes, and through a cone leaf or in a complete four-set only the assigned W side itself can interfere among the incident sides. In a five-set at most one more incident side can interfere. The total count therefore permits at most one extra block.
+
+Finally let C be the block through b containing xy. All assignments on the b side go to C. Thus every active a block is an A block, since a nonrecipient would require at least two b recipients. If there are fewer than two active A blocks no additional b block can occur. Otherwise ax,ay are supported, with different A blocks. Each can receive at most c(D)+1 pages as above. The b block C can receive only pages whose b leg conflicts with xy, as neither equality is bare here. In a complete four-set only the opposite leg occurs, and in a five-set at most two since a disjoint pair does not conflict and there are only two endpoints of xy. In a three-leaf cone at b only the opposite spoke can conflict. At a leaf b of such a cone at most two legs can conflict, and if two do then at least one is bx or by. These observations use the block conflict table of B/canonical-lift.md.
+
+Thus at most three assignments beyond the three capacities of the A blocks and C are possible. Three extra are in fact impossible. Both A blocks would then have to be cones at a receiving all their spokes, including the pages with tips x and y respectively. But C would have to receive two pages including one of those same two. Therefore there are at most two extra assignments. As the total number of pages is one plus the sum of all active capacities, at most one further active block is possible. This gives at most four active blocks in all, as claimed.
+
+Each block has rank at most two and restoring z increases the component rank by one, giving the asserted rank bound.

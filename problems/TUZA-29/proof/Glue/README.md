@@ -1,0 +1,7 @@
+# Glue status
+
+No disproof or proof is asserted. The main ordinary notes are [the three-port equivalence and its nonhereditary converse](ports.md), [the obstruction to direct splitting](splitting.md), and [the six-leg criterion and remaining gap](single-pages.md). The [minimax identity](minimax.md) records the initial algebra. None has a formal certification in this directory.
+
+The other files are exploratory diagnostics. Sources ports.cpp and private.cpp can each be built with c++ -O3 -std=c++17. The first tests up to six ground points for two or three compulsory pairs in a defect-one family with a tight residual of rank one less, counting choices together with their labelled family. The second tests whether some minimum cover permits a packing of at least half its size (rounded up) using only members paid by exactly one pair. It passed the six-point scan but fails in general on the cone over seven leaves. Every optimum in that cone omits at most two spokes, and each singly paid row uses at least one omitted spoke, giving at most two compatible singly paid rows against a target of three.
+
+The Python files enumerate color partitions of the twelve edges in the last component test with no rainbow perfect matching. The second also discards a coloring if a repeated color in a perfect matching with differently colored third edge induces exactly that repeated pair on its four endpoints. These are diagnostics only. The component claim has a direct counting proof and the smaller four-label test is conditional.

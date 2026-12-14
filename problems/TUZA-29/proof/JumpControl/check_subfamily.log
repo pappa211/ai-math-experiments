@@ -1,0 +1,6 @@
+57 faces, packing of 13? None CacheInfo(hits=250, misses=25300, maxsize=None, currsize=25300)
+73 faces, packing of 13? ('013', '145', '237', '024', '268', '129', '358', '369', '467', '489', '056', '178', '579') CacheInfo(hits=0, misses=14, maxsize=None, currsize=14)
+57 faces, cost at most 17 ? None CacheInfo(hits=70788, misses=188497, maxsize=None, currsize=188497)
+57 faces, cost at most 18 ? ('01', '05', '02', '03', '08', '47', '46', '36', '56', '67', '29', '57', '13', '27', '12', '48', '35', '45') CacheInfo(hits=0, misses=19, maxsize=None, currsize=19)
+73 faces, cost at most 19 ? None CacheInfo(hits=176614, misses=613860, maxsize=None, currsize=613860)
+PASS  H has rank 13 and cost 20. J has rank 12 and cost 18.

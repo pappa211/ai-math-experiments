@@ -1,0 +1,7 @@
+# A simultaneous private-witness approach
+
+Independent starting note. Write k = ν and t = τ = 2k. Under failure, pass to a subfamily minimal with τ = t. Every proper subfamily of rank below k still has τ ≤ t−3, so the same failure persists and each triple T has a cover C(T) of the other triples of size t−1 disjoint from the three pairs of T. Adjoining any one of those pairs gives a minimum cover.
+
+Every pair set D of size two can be avoided by a maximum packing, since deleting the triples it meets loses at most two in cover size. For any T one obtains three maximum packings, each of which occupies exactly one pair of T. Replacing the occupying triple by T yields a maximum packing through T. Conversely removing all neighbors of T including itself costs exactly three, so there is an optimum cover containing all pairs of T.
+
+I propose to compare the two types of minimum cover simultaneously. Write B for a minimum cover avoiding T of the family outside its closed neighborhood. For each of the three pairs p of T form the set of external vertices z for which the extension p+z survives B. Two extensions of distinct p conflict precisely if their external vertices coincide. The B-survivors must require three pairs to cover. The family of all such B has a constrained overlap with C(T) because C(T) covers those extensions without using T. Try to choose B,C(T) with maximum intersection, then trade subsets of C(T) outside B against pairs of T and obtain a smaller cover or a packing-rank drop. This is a proposed route, with no closure yet.
