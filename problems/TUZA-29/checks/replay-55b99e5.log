@@ -1,0 +1,79 @@
+Lean 4.33.1, compiler 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+1f84049c8080a38f75e1cdc837a082958172fd03023fdb00d6d15498e4977fe9  ReplayExact.lean
+def Tuza.triangles.{u_1} : {V : Type u_1} → [Fintype V] → [DecidableEq V] → SimpleGraph V → Finset (Finset V) :=
+fun {V} [Fintype V] [DecidableEq V] G => G.cliqueFinset 3
+def Tuza.edges.{u_1} : {V : Type u_1} → Finset V → Finset (Finset V) :=
+fun {V} s => Finset.powersetCard 2 s
+def Tuza.Packing.{u_1} : {V : Type u_1} → Finset (Finset V) → Finset (Finset V) → Prop :=
+fun {V} F P => P ⊆ F ∧ Independent P
+def Tuza.Independent.{u_1} : {V : Type u_1} → Finset (Finset V) → Prop :=
+fun {V} P => ∀ s ∈ P, ∀ t ∈ P, s ≠ t → Disjoint (edges s) (edges t)
+def Tuza.Covers.{u_1} : {V : Type u_1} → Finset (Finset V) → Finset (Finset V) → Prop :=
+fun {V} F C => ∀ t ∈ F, ∃ e ∈ C, e ∈ edges t
+def Tuza.nu.{u_1} : {V : Type u_1} → Finset (Finset V) → ℕ :=
+fun {V} F => (Finset.filter Independent F.powerset).sup Finset.card
+def Tuza.tau.{u_1} : {V : Type u_1} → Finset (Finset V) → ℕ :=
+fun {V} F => sInf {n | ∃ C, Covers F C ∧ C.card = n}
+def Tuza.Campaign.cut.{u_1} : {V : Type u_1} → [DecidableEq V] → SimpleGraph V → Finset (Finset V) → SimpleGraph V :=
+fun {V} [DecidableEq V] G A => { Adj := fun u v => G.Adj u v ∧ {u, v} ∉ A, symm := ⋯, loopless := ⋯ }
+def Tuza.Campaign.Blocker.{u_1} : {V : Type u_1} → [Fintype V] → [DecidableEq V] → SimpleGraph V → V → V → V → Prop :=
+fun {V} [Fintype V] [DecidableEq V] L a b x =>
+  a ≠ b ∧ L.Adj a x ∧ L.Adj b x ∧ ¬L.Adj a b ∧ Tight L ∧ rank (cut L (marks a b x)) < rank L
+def Tuza.Campaign.Smallest.{u_1} : {V : Type u_1} → [Fintype V] → [DecidableEq V] → SimpleGraph V → V → V → V → Prop :=
+fun {V} [Fintype V] [DecidableEq V] L a b x => Blocker L a b x ∧ ∀ K < L, ¬∃ u v w, Blocker K u v w
+Tuza.graph_min_cover.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) :
+  ∃ C, Covers (triangles G) C ∧ C.card = tau (triangles G) ∧ ∀ e ∈ C, G.IsNClique 2 e
+Tuza.Campaign.failure_from_any_triangle.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} {a b x : V}
+  (bad : Ordinary G) (ab : G.Adj a b) (ax : G.Adj a x) (bx : G.Adj b x) : Blocker (cut G {{a, b}}) a b x
+Tuza.Campaign.marked_minimum.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}
+  (fail : ¬TuzaBound G) : ∃ L < G, ∃ a b x, Smallest L a b x
+Tuza.Campaign.marked_residual.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {L : SimpleGraph V} {a b x : V}
+  (h : Blocker L a b x) : Tight (cut L (marks a b x)) ∧ rank (cut L (marks a b x)) + 1 = rank L
+Tuza.Campaign.cut_limit.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {L : SimpleGraph V} {a b x : V}
+  {P D : Finset (Finset V)} (h : Smallest L a b x) (proper : cut L D < L) (off : Disjoint D (marks a b x))
+  (hp : Packing (triangles (cut L (marks a b x))) P) (inside : support P ⊆ D) :
+  cost (cut L D) + 2 * P.card + 1 ≤ 2 * rank L
+Tuza.Campaign.packing_cut_limit.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {L : SimpleGraph V} {a b x : V}
+  {P : Finset (Finset V)} (h : Smallest L a b x) (hp : Packing (triangles (cut L (marks a b x))) P) (pos : P.Nonempty) :
+  cost (cut L (support P)) + 2 * P.card + 1 ≤ 2 * rank L
+Tuza.Campaign.triangle_defect.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {L : SimpleGraph V} {a b x : V}
+  {t : Finset V} (h : Smallest L a b x) (ht : t ∈ triangles (cut L (marks a b x))) :
+  rank (cut L (edges t)) + 1 = rank L ∧ cost (cut L (edges t)) + 1 = 2 * rank (cut L (edges t))
+Tuza.Campaign.edge_defect.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {L : SimpleGraph V} {a b x : V}
+  (h : Smallest L a b x) {u v : V} (huv : L.Adj u v) :
+  cost (cut L {{u, v}}) + 1 = 2 * rank L ∧ rank (cut L {{u, v}}) = rank L
+Tuza.Campaign.attainable_page.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {L : SimpleGraph V} {a b x : V}
+  (h : Smallest L a b x) {u v w : V} (m : {u, v} ∈ marks a b x) (uv : L.Adj u v) (uw : (cut L (marks a b x)).Adj u w)
+  (vw : (cut L (marks a b x)).Adj v w) : rank (cut (cut L (marks a b x)) (marks u v w)) + 1 = rank L
+Tuza.Campaign.tuza_of_no_smallest.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V]
+  (no : ∀ (J : SimpleGraph V) (u v w : V), ¬Smallest J u v w) (G : SimpleGraph V) :
+  tau (triangles G) ≤ 2 * nu (triangles G)
+'Tuza.graph_min_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tuza.Campaign.failure_from_any_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tuza.Campaign.marked_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tuza.Campaign.marked_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tuza.Campaign.cut_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tuza.Campaign.packing_cut_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tuza.Campaign.triangle_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tuza.Campaign.edge_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tuza.Campaign.attainable_page' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tuza.Campaign.tuza_of_no_smallest' depends on axioms: [propext, Classical.choice, Quot.sound]
+audited 10 transitive reports
+797e09e89ac42b02530243966c2178308fe1fe1b77cc1262d3faf0cd3855dadc  Tuza/Basic.lean
+replaying exactly Tuza.Basic through installed replayFromImports
+PASS exact replay Tuza.Basic
+fae56ae3c9925cba519efd2b7e47f80c4603b960d85cc76bcf6085a9be956b8a  Tuza/Graph.lean
+replaying exactly Tuza.Graph through installed replayFromImports
+PASS exact replay Tuza.Graph
+5a326566c40affd84c60cb57798ae456c03f3c7cce01a85542f3b8062fe20514  Research/Base.lean
+replaying exactly Research.Base through installed replayFromImports
+PASS exact replay Research.Base
+1f54ba653105cf782daf32a0024a9c9b50be75cacd6e6aaf4444a01da2a3e7de  Research/Pair.lean
+replaying exactly Research.Pair through installed replayFromImports
+PASS exact replay Research.Pair
+67915836a30789f1fc3b94d8842d1583a1c782da1b3399734088715297125f20  Research/Descent.lean
+replaying exactly Research.Descent through installed replayFromImports
+PASS exact replay Research.Descent
+da8d3dab7246d0e1000b3e15f368abc5911fcbcf21ae99ec5b2d841233ba8689  Research.lean
+replaying exactly Research through installed replayFromImports
+PASS exact replay Research

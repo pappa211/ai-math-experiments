@@ -1,0 +1,11 @@
+packings after rotations 3183
+verified 3183 packings, 288362 covers. Derived 213080 distinct clauses of size <= 5.
+012 uses 460 packings
+014 uses 616 packings
+017 uses 640 packings
+019 uses 518 packings
+024 uses 458 packings
+025 uses 831 packings
+036 uses 647 packings
+049 uses 859 packings
+Direct covers 192. PASS 8 orbits. Splits 171463, leaves by packing 38309, by cover 133162.

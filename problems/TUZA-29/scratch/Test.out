@@ -1,0 +1,73 @@
+Finset.card_eq_three.{u_1} {α : Type u_1} {s : Finset α} [DecidableEq α] :
+  #s = 3 ↔ ∃ x y z, x ≠ y ∧ x ≠ z ∧ y ≠ z ∧ s = {x, y, z}
+Finset.card_eq_two.{u_1} {α : Type u_1} {s : Finset α} [DecidableEq α] : #s = 2 ↔ ∃ x y, x ≠ y ∧ s = {x, y}
+Finset.sum_equiv.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {M : Type u_3} [AddCommMonoid M] {s : Finset ι}
+  {t : Finset κ} {f : ι → M} {g : κ → M} (e : ι ≃ κ) (hst : ∀ (i : ι), i ∈ s ↔ e i ∈ t) (hfg : ∀ i ∈ s, f i = g (e i)) :
+  ∑ i ∈ s, f i = ∑ i ∈ t, g i
+Equiv.sum_comp.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {M : Type u_3} [Fintype ι] [Fintype κ] [AddCommMonoid M]
+  (e : ι ≃ κ) (g : κ → M) : ∑ i, g (e i) = ∑ i, g i
+Fintype.sum_equiv.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {M : Type u_3} [Fintype ι] [Fintype κ] [AddCommMonoid M]
+  (e : ι ≃ κ) (f : ι → M) (g : κ → M) (h : ∀ (x : ι), f x = g (e x)) : ∑ x, f x = ∑ x, g x
+Function.Involutive.toPerm.{u_1} {α : Sort u_1} (f : α → α) (h : Function.Involutive f) : Equiv.Perm α
+Finset.sum_filter.{u_1, u_4} {ι : Type u_1} {M : Type u_4} {s : Finset ι} [AddCommMonoid M] (p : ι → Prop)
+  [DecidablePred p] (f : ι → M) : ∑ a ∈ s with p a, f a = ∑ a ∈ s, if p a then f a else 0
+Finset.sum_sdiff.{u_1, u_4} {ι : Type u_1} {M : Type u_4} {s₁ s₂ : Finset ι} [AddCommMonoid M] {f : ι → M}
+  [DecidableEq ι] (h : s₁ ⊆ s₂) : ∑ x ∈ s₂ \ s₁, f x + ∑ x ∈ s₁, f x = ∑ x ∈ s₂, f x
+Finset.sum_le_sum_of_subset_of_nonneg.{u_1, u_5} {ι : Type u_1} {N : Type u_5} [AddCommMonoid N] [Preorder N]
+  {f : ι → N} {s t : Finset ι} [AddLeftMono N] (h : s ⊆ t) (hf : ∀ i ∈ t, i ∉ s → 0 ≤ f i) : ∑ i ∈ s, f i ≤ ∑ i ∈ t, f i
+Finset.sum_union.{u_1, u_4} {ι : Type u_1} {M : Type u_4} {s₁ s₂ : Finset ι} [AddCommMonoid M] {f : ι → M}
+  [DecidableEq ι] (h : Disjoint s₁ s₂) : ∑ x ∈ s₁ ∪ s₂, f x = ∑ x ∈ s₁, f x + ∑ x ∈ s₂, f x
+Finset.sum_union_inter.{u_1, u_4} {ι : Type u_1} {M : Type u_4} {s₁ s₂ : Finset ι} [AddCommMonoid M] {f : ι → M}
+  [DecidableEq ι] : ∑ x ∈ s₁ ∪ s₂, f x + ∑ x ∈ s₁ ∩ s₂, f x = ∑ x ∈ s₁, f x + ∑ x ∈ s₂, f x
+Finset.sum_ite_mem.{u_1, u_3} {ι : Type u_1} {M : Type u_3} [AddCommMonoid M] [DecidableEq ι] (s t : Finset ι)
+  (f : ι → M) : (∑ i ∈ s, if i ∈ t then f i else 0) = ∑ i ∈ s ∩ t, f i
+Finset.sum_mul.{u_1, u_4} {ι : Type u_1} {R : Type u_4} [NonUnitalNonAssocSemiring R] (s : Finset ι) (f : ι → R)
+  (a : R) : (∑ i ∈ s, f i) * a = ∑ i ∈ s, f i * a
+Finset.sum_fiberwise_of_maps_to.{u_1, u_2, u_4} {ι : Type u_1} {κ : Type u_2} {M : Type u_4} [AddCommMonoid M]
+  {s : Finset ι} {t : Finset κ} [DecidableEq κ] {g : ι → κ} (h : ∀ i ∈ s, g i ∈ t) (f : ι → M) :
+  ∑ j ∈ t, ∑ i ∈ s with g i = j, f i = ∑ i ∈ s, f i
+Finset.sup'_mem.{u_2, u_7} {α : Type u_2} [SemilatticeSup α] (s : Set α) (w : ∀ x ∈ s, ∀ y ∈ s, x ⊔ y ∈ s)
+  {ι : Type u_7} (t : Finset ι) (H : t.Nonempty) (p : ι → α) (h : ∀ i ∈ t, p i ∈ s) : t.sup' H p ∈ s
+Finset.max'.{u_2} {α : Type u_2} [LinearOrder α] (s : Finset α) (H : s.Nonempty) : α
+Finset.min'.{u_2} {α : Type u_2} [LinearOrder α] (s : Finset α) (H : s.Nonempty) : α
+Finset.sum_ite_irrel.{u_1, u_3} {ι : Type u_1} {M : Type u_3} [AddCommMonoid M] (p : Prop) [Decidable p] (s : Finset ι)
+  (f g : ι → M) : (∑ x ∈ s, if p then f x else g x) = if p then ∑ x ∈ s, f x else ∑ x ∈ s, g x
+scratch/Test.lean:25:7: error(lean.unknownIdentifier): Unknown constant `Finset.sum_range_indicator`
+geometric_hahn_banach_closed_compact.{u_2} {E : Type u_2} [TopologicalSpace E] [AddCommGroup E] [Module ℝ E]
+  {s t : Set E} [IsTopologicalAddGroup E] [ContinuousSMul ℝ E] [LocallyConvexSpace ℝ E] (hs₁ : Convex ℝ s)
+  (hs₂ : IsClosed s) (ht₁ : Convex ℝ t) (ht₂ : IsCompact t) (disj : Disjoint s t) :
+  ∃ f u v, (∀ a ∈ s, f a < u) ∧ u < v ∧ ∀ b ∈ t, v < f b
+Set.Finite.isCompact_convexHull.{u_3, u_4} {E : Type u_3} (𝕜 : Type u_4) [Field 𝕜] [LinearOrder 𝕜]
+  [IsStrictOrderedRing 𝕜] [TopologicalSpace 𝕜] [OrderClosedTopology 𝕜] [CompactIccSpace 𝕜] [ContinuousAdd 𝕜]
+  [AddCommGroup E] [Module 𝕜 E] [TopologicalSpace E] [IsTopologicalAddGroup E] [ContinuousSMul 𝕜 E] {s : Set E}
+  (hs : s.Finite) : IsCompact ((convexHull 𝕜) s)
+convex_Iic.{u_1, u_4} {𝕜 : Type u_1} {β : Type u_4} [Semiring 𝕜] [PartialOrder 𝕜] [AddCommMonoid β] [PartialOrder β]
+  [IsOrderedAddMonoid β] [Module 𝕜 β] [PosSMulMono 𝕜 β] (r : β) : Convex 𝕜 (Set.Iic r)
+isClosed_Iic.{u} {α : Type u} [TopologicalSpace α] [Preorder α] [ClosedIicTopology α] {a : α} : IsClosed (Set.Iic a)
+Pi.basisFun.{u_2, u_4} (R : Type u_2) (η : Type u_4) [Semiring R] [Finite η] : Module.Basis η R (η → R)
+Pi.basisFun_repr.{u_2, u_4} (R : Type u_2) (η : Type u_4) [Semiring R] [Finite η] (x : η → R) (i : η) :
+  ((Pi.basisFun R η).repr x) i = x i
+Pi.single.{u_1, u_6} {ι : Type u_1} {M : ι → Type u_6} [(i : ι) → Zero (M i)] [DecidableEq ι] (i : ι) (x : M i)
+  (j : ι) : M j
+scratch/Test.lean:33:7: error(lean.unknownIdentifier): Unknown identifier `Pi.sum_single`
+scratch/Test.lean:34:7: error(lean.unknownIdentifier): Unknown identifier `Pi.sum_single_apply`
+Pi.single_smul'.{u, u_1, u_2} {I : Type u} {α : Type u_1} {β : Type u_2} [Monoid α] [AddMonoid β] [DistribMulAction α β]
+  [DecidableEq I] (i : I) (r : α) (x : β) : Pi.single i (r • x) = r • Pi.single i x
+Finset.sum_apply.{u_1, u_7, u_8} {ι : Type u_1} {α : Type u_7} {M : α → Type u_8} [(a : α) → AddCommMonoid (M a)]
+  (a : α) (s : Finset ι) (g : ι → (a : α) → M a) : (∑ c ∈ s, g c) a = ∑ c ∈ s, g c a
+Finset.sum_boole.{u_1, u_4} {ι : Type u_1} {R : Type u_4} [AddCommMonoidWithOne R] (p : ι → Prop) [DecidablePred p]
+  (s : Finset ι) : (∑ x ∈ s, if p x then 1 else 0) = ↑(#({x ∈ s | p x}))
+Fintype.card_pos.{u_1} {α : Type u_1} [Fintype α] [h : Nonempty α] : 0 < Fintype.card α
+scratch/Test.lean:39:7: error(lean.unknownIdentifier): Unknown identifier `convexHull_range`
+mem_convexHull_iff_exists_fintype.{u_1, u_3} {R : Type u_1} {E : Type u_3} [Field R] [AddCommGroup E] [Module R E]
+  [LinearOrder R] [IsStrictOrderedRing R] {s : Set E} {x : E} :
+  x ∈ (convexHull R) s ↔ ∃ ι x_1 w z, (∀ (i : ι), 0 ≤ w i) ∧ ∑ i, w i = 1 ∧ (∀ (i : ι), z i ∈ s) ∧ ∑ i, w i • z i = x
+Finset.exists_max_image.{u_2, u_3} {α : Type u_2} {β : Type u_3} [LinearOrder α] (s : Finset β) (f : β → α)
+  (h : s.Nonempty) : ∃ x ∈ s, ∀ x' ∈ s, f x' ≤ f x
+Finset.exists_min_image.{u_2, u_3} {α : Type u_2} {β : Type u_3} [LinearOrder α] (s : Finset β) (f : β → α)
+  (h : s.Nonempty) : ∃ x ∈ s, ∀ x' ∈ s, f x ≤ f x'
+Finset.max'_mem.{u_2} {α : Type u_2} [LinearOrder α] (s : Finset α) (H : s.Nonempty) : s.max' H ∈ s
+Finset.le_max'.{u_2} {α : Type u_2} [LinearOrder α] (s : Finset α) (x : α) (H2 : x ∈ s) : x ≤ s.max' ⋯
+Finset.strongInductionOn.{u_1, u_4} {α : Type u_1} {p : Finset α → Sort u_4} (s : Finset α) :
+  ((s : Finset α) → ((t : Finset α) → t ⊂ s → p t) → p s) → p s
+Finset.erase_ssubset.{u_1} {α : Type u_1} [DecidableEq α] {a : α} {s : Finset α} (h : a ∈ s) : s.erase a ⊂ s

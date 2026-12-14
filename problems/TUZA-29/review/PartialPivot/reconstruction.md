@@ -1,0 +1,11 @@
+# Independent reconstruction before reading the candidate
+
+Write A for the matched vertices. A residual minimum transversal leaves a triangle-free graph of uncovered J-edges outside M. Pay M and a cover by spokes of its edges meeting A. This costs at most |M| + b(M).
+
+To attain equality simultaneously, target exterior cost C + |H| − vc(H) when H is the set of surviving internal J-edges. The full objective then is C + |E(J)|. The residual objective is C + |E(J)| − |M| − vc(H) + vc(H−A) on triangle-free H disjoint from M. The maximum difference vc(H) − vc(H−A) is b(M), via subadditivity and choosing H supported on edges touching A.
+
+One implementation uses a new apex z and a graph L coned from z. There is a terminal p_e for each edge e=uv, adjacent in G to u,v. Add a fresh a_e adjacent to p_e,u,z. Two triangles (up_e a_e and zp_e a_e) cost one additional edge regardless of selection of zp_e, except that the demand up_e or vp_e for e in H forces one more if zp_e is absent. For every F⊆E(J), create an independent selector class of vc(F) vertices in L, make distinct classes complete to each other and join each F-class to p_e for e in F. Replace all L edges by disjoint three-edge paths before coning, adding a constant one per edge to the cost of realizing any vertex cover. More precisely each violated adjacency incurs one, repairable by adding a terminal or selector for unit cost. The cone cover value including demand penalties thus equals a constant plus min_F (|F| + |H∖F| − vc(F)) = |H| − vc(H), up to that constant. The equality uses vc(F)≤vc(H)+|F∖H| and F=H.
+
+For triangle-free J, this construction is K4-free. To boost triangle multiplicity on each non-spoke edge without changing differences, attach a fresh K_(2d,2d,d) along that edge in its large-by-large pair, with d=δ(J). Such a block has a packing of 2d² triangles avoiding its shared edge, via d cyclic shifts omitting the shift of that edge, and a transverse layer of the same size avoiding the edge. This supplies enough Tuza slack as well.
+
+An issue with sharing the same base among many pivots is that the desired exterior cost |H| − Σ vc(H restricted to each link) may decrease on adding an edge. Its monotone envelope appears to be the appropriate correction. The single-pivot sharpness does not imply a simultaneous obstruction at every vertex of a graph.

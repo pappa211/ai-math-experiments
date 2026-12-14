@@ -1,0 +1,7 @@
+atlas n 7 k 0 count 1
+PASS n=7 k=0 covers=1 feasibleNonempty=0 nodes=0 forced=0 selectionPrunes=0 calls=0
+atlas n 7 k 1 count 1
+PASS n=7 k=1 covers=1 feasibleNonempty=1 nodes=6 forced=0 selectionPrunes=5 calls=21
+atlas n 7 k 2 count 2
+bad request 262176
+COUNTER n=7 k=2 C=262176 A=28672

@@ -1,0 +1,7 @@
+step 10000 {'free-general': 2009, 'free-forest': 733} 6.0
+step 20000 {'free-general': 4071, 'free-forest': 1505} 11.23
+step 30000 {'free-general': 6220, 'free-forest': 2306} 16.99
+step 40000 {'free-general': 8377, 'free-forest': 3076} 23.05
+step 50000 {'free-general': 10486, 'free-forest': 3826} 29.05
+step 60000 {'free-general': 12599, 'free-forest': 4623} 34.7
+end 64999 {'free-general': 13702, 'free-forest': 5010} 37.36

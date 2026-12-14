@@ -1,0 +1,37 @@
+# The old packing complex at one vertex
+
+Ordinary TUZA-29 argument. The separate homology bound below fails. This does not disprove the combined condition or the conjecture.
+
+Write F for a graph, W for a subset of vertices and A for the edges induced by W. Assume F has no four-clique and A has no triangle. Set a=|A|. For an integer q consider the simplicial complex
+     
+    C_q={B⊆A : some triangle packing P of F satisfies 2|P|−|A∩E(P)|−|B∖E(P)| ≥ q }.
+
+This is the dummy complex in [the join argument](../../proof/GlobalAperture/join.md) at target t=a+q. If t=τ(F+xW) and we use a subset R of A, put F_R=F−(A∖R). One may use the complex C_q for F_R,R in place of restricting the full old complex. Indeed it is a subcomplex and these subcomplexes increase as R increases, because the extra available old edges were not used by the witnessing packing. Hence the recursive chain filling for each set of labels has the required containment. This point does not rely on any monotonicity of homology under inclusion.
+
+For example, if η of the complex of paths and even cycles on each R is at least vc(R), and η(C_q(F_R,R))≥τ(F_R)−q, the join is sufficient. Here η is the smallest reduced homology dimension plus one over a field, infinity for acyclic complexes. The parameter satisfies t≤a−|R|+τ(F_R)+vc(R). The join has η at least |R|, by the augmented tensor product of chains. Inductively map the augmented chains of the simplex on A to chains in the joined complexes on subsets R, filling the boundary of each simplex by that homology bound. Mapping the chosen vertices back to their labels gives the identity chain map by induction, since a simplex of dimension |R|−1 has just one term of that dimension on its labels and its boundary is nonzero, including in the augmented degree. Thus there is a joined face on distinct labels covering A. The empty label case uses the inequality directly on F. The same argument works using any smaller nested carrier complexes with the required join homology vanishing.
+
+## Counterexample to the separate estimate on C_q
+
+Choose an integer d and a triangle-free graph D on d vertices with independence number α<d/6. Such a graph exists by taking a random graph on n vertices with edge probability n^(−3/4), deleting one vertex of each of its o(n) triangles, and excluding independent sets of size n/7 by a first moment bound. Specifically E[number of triangles]=O(n^(3/4)), and the expected number of independent sets of size ceil(n/7) is at most 2^n exp(−Ω(n^(5/4))). For large n both desired events hold together.
+
+Take a d-regular tripartite system of triples with one point of each part in each triple, whose point-triple incidence graph has girth at least eight. One can start with triples (i,j,i+j mod d) on three copies of Z/dZ. To increase the girth of the incidence graph, replace each vertex v by copies (v,z) indexed by the vector space over the binary field with one coordinate per edge. Across edge e=uv connect (u,z) to (v,z+unit_e). Each vertex has exactly one neighbor above each old neighbor. Thus every cycle projects to a closed walk without backtracking. A cycle of length at most the old girth would project to a shortest cycle, but traversing each of its distinct edges changes the vector, impossible. Iteration gives the required finite system.
+
+Let H have the points as vertices and the three sides of each triple as edges. The triples are edge-disjoint triangles by absence of incidence four-cycles, and no other triangle exists by absence of incidence six-cycles. Write p=|E(H)| and n₀=|V(H)|, so n₀d=p and H has p/3 triangles. Give each edge e=yz of H its own new vertex w_e, joined to y,z. Take W to consist of all w_e. At each y in H group its incident edges by the part containing their other endpoint. There are two groups of size d. In each group put a copy of D among the corresponding vertices w_e. These are all edges of the graph A on W. Call the full graph F.
+
+A has no triangle. Three pairwise incident H edges would be at one vertex, where D forbids the triangle, or would form an H triangle, where at every corner the two edges are in different groups. Two adjacent w_e,w_f have just one common neighbor in H. Thus all F triangles are H triangles, the p designated triangles w_e y z, and triangles formed by a D edge and its unique center y. There is no four-clique. H has none, a single w_e has only two old neighbors, and adjacent new vertices have only one old common neighbor.
+
+Give every triangle meeting A weight one and all others weight two. The designated packing P is the **unique** maximum-weight packing of F, of weight 2p. Indeed omitting s of its rows leaves at most s old edges and 2s edges between H and W, so one can add at most floor(s/3) H triangles and at most s triangles using A. The gain is at most 5s/3, smaller than 2s when s>0.
+
+Every cover of F costs at least
+
+    p/3 + 2n₀(d−α)>2p.
+
+The first term comes from the old edge-disjoint triangles. For each of the 2n₀ copies of D the triangles centered at its own y cost at least d−α, since every purchased chord can be replaced there by a spoke. These requirements use pairwise disjoint sets of resources.
+
+**Hereditary Tuza check.** In any edge-subgraph of F first pack all surviving H triangles. Project every remaining triangle that is disjoint in edges from these to the two edges between H and W, obtaining a graph Y on these cross edges. Each projection can be reversed uniquely and the dropped edges of distinct projected triangles are distinct, since every designated triangle drops its own H edge and every chord has a unique center. Hence a maximum ordinary matching M on Y appends to the packing. Buy the endpoints of M, at cost 2|M|. They cover every projected triangle. For each packed H triangle let s count its designated triangles in the subgraph still uncovered. These s triangles only use the old edges of that H triangle and two cross edges each, all unused by M. They can all be added in place of their one old triangle whenever s≥2, independently for all the old triangles. On the cover side purchase max(1,s) old edges at each such triangle to meet it and the s designated triangles. Thus in fact a cover of size 2|M|+Σ max(1,s) and a packing of size |M|+Σ max(1,s) both exist, giving the hereditary assertion.
+
+At q=2p the only face of C_q is the empty set, since P is the unique weighted optimizer and it avoids A. Consequently η(C_q)=0<τ(F)−q. This example defeats the separate estimate without auxiliary hypotheses. The target t=a+2p is too high to be the cost of the cone extension here. Indeed A has more than 2p edges, since each D has at least d²/(2α)−d/2>5d/2 edges by the elementary independent-set bound. Buying the three sides per designated triangle plus p apex spokes already costs at most 4p. The combined join estimate at actual t remains open.
+
+## Diagnostics
+
+The local scripts test.py and links.py sample path and cycle complexes over the two-element field. dummy.py computes homology of the Alexander dual of C_q in small examples. The atlas samples and capped random runs neither prove nor refute a general join condition. The run producing d10.log ended at its time cap. The two-label extension in f7.log is already refuted on a central triangle with a separate extra triangle at each edge and all six new edges marked. Here q=1, only the central triangle can yield positive weighted value, and C_q consists of the empty face and singletons. The separate test in separate.py is developed in ../aug/.

@@ -1,0 +1,79 @@
+Single block counts by (occupied, rank) [((0, 1), 1), ((1, 1), 6), ((2, 0), 3), ((2, 1), 12), ((3, 0), 16), ((3, 1), 4), ((4, 0), 15), ((5, 0), 6), ((6, 0), 1)]
+Double block counts by (occupied, rank) [((0, 2), 1), ((1, 2), 6), ((2, 1), 9), ((2, 2), 6), ((3, 1), 20), ((4, 1), 15), ((5, 1), 6), ((6, 1), 1)]
+All local assertions passed.
+0
+30 base witnesses cover every pair normalized at edge 0-1
+8 doubled witnesses cover all split-endpoint cases
+Passed all 30 base and 8 doubled avoidance witnesses.
+Passed Paley cover, lower-bound packing, weight classification.
+Passed icosahedral graph and both sets of reported coefficients.
+Verified 68 triangles, 1880 closed step words, 2958 pair shapes, witness sizes [88, 88, 88, 88, 20, 20] center factors 323166/160433 612/287
+step 1 packing 4 triangle [0, 3, 4]
+step 2 packing 1 triangle [0, 5, 8]
+step 4 packing 2 triangle [0, 9, 16]
+step 8 packing 1 triangle [0, 17, 33]
+step 9 packing 2 triangle [0, 3, 18]
+step 13 packing 1 triangle [0, 18, 27]
+step 15 packing 2 triangle [0, 26, 31]
+step 16 packing 1 triangle [0, 30, 32]
+caps by size [(0, 1), (1, 13), (2, 78), (3, 234), (4, 234)]
+costs 3 [1, 1, 1, 3]
+costs 4 [2, 2, 2, 3, 6]
+apex: tau=35, max value=26+6=32, gap=3
+ordinary: tau=35, max value=30+5=35, gap=0; secant requests: 156
+point labels: [(0, 0, 1), (0, 1, 0), (0, 1, 1), (0, 1, 2), (1, 0, 0), (1, 0, 1), (1, 0, 2), (1, 1, 0), (1, 1, 1), (1, 1, 2), (1, 2, 0), (1, 2, 1), (1, 2, 2)]
+distinct-line matching at apex: [(0, 1), (2, 4), (3, 5), (6, 7), (8, 9), (10, 11)]
+packing size: 19
+glued family: points 289 tau 10115 nu 5491 all gaps 3
+PASS assignment satisfies exactly the supplied 257222 clauses
+3183 packings and 288362 covers verified
+No cover of H by 19 pairs. Search nodes 2583970
+PASS branches 65386430 leaves by packing 18963104 by cover 46423386
+Negative control with a truncated certificate
+Invalid data or incomplete certificate
+12600 unused-pair graphs, 3183 maximum packings, none in J
+tau(H)=20 tau(J)=17
+tau(H - 012)=19
+tau(H - 014)=19
+tau(H - 017)=19
+tau(H - 019)=19
+tau(H - 024)=19
+tau(H - 025)=19
+tau(H - 036)=19
+tau(H - 049)=19
+3 misses: 117
+4 misses: 5832
+5 misses: 1129
+6 misses: 8878
+7 misses: 35338
+8 misses: 72627
+9 misses: 82720
+10 misses: 54369
+11 misses: 21586
+12 misses: 5072
+13 misses: 643
+14 misses: 49
+15 misses: 2
+patterns 1 nodes 69477 children 187816 short 0 long 118340 rotated 2449
+patterns 10 nodes 592332 children 1558754 short 0 long 966432 rotated 10948
+patterns 20 nodes 1428087 children 3687246 short 0 long 2259179 rotated 19270
+patterns 30 nodes 2048655 children 5270414 short 0 long 3221789 rotated 23228
+patterns 40 nodes 3057149 children 7746972 short 0 long 4689863 rotated 35337
+patterns 50 nodes 3857449 children 9723902 short 0 long 5866503 rotated 41005
+patterns 60 nodes 5579425 children 13650177 short 0 long 8070812 rotated 58287
+PASS
+66 faces, cost at most 19 ? None CacheInfo(hits=200163, misses=722038, maxsize=None, currsize=722038)
+All 66 single deletions lower the cost to 19.
+55 faces, packing of 13? None CacheInfo(hits=0, misses=12712, maxsize=None, currsize=12712)
+55 faces, cost at most 16 ? None CacheInfo(hits=10370, misses=35093, maxsize=None, currsize=35093)
+55 faces, cost at most 17 ? ('04', '05', '08', '19', '36', '02', '37', '17', '67', '24', '45', '68', '18', '13', '25', '78', '35') CacheInfo(hits=0, misses=18, maxsize=None, currsize=18)
+PASS  A 55-triple subfamily has rank 12 and cost 17.
+57 faces, packing of 13? None CacheInfo(hits=250, misses=25300, maxsize=None, currsize=25300)
+73 faces, packing of 13? ('013', '145', '237', '024', '268', '129', '358', '369', '467', '489', '056', '178', '579') CacheInfo(hits=0, misses=14, maxsize=None, currsize=14)
+57 faces, cost at most 17 ? None CacheInfo(hits=70788, misses=188497, maxsize=None, currsize=188497)
+57 faces, cost at most 18 ? ('01', '05', '02', '03', '08', '47', '46', '36', '56', '67', '29', '57', '13', '27', '12', '48', '35', '45') CacheInfo(hits=0, misses=19, maxsize=None, currsize=19)
+73 faces, cost at most 19 ? None CacheInfo(hits=176614, misses=613860, maxsize=None, currsize=613860)
+PASS  H has rank 13 and cost 20. J has rank 12 and cost 18.
+all primal witnesses pass 245 990 73
+19 excluded 820747 calls
+PASS selected TUZA-29 finite checks

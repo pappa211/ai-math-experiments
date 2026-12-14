@@ -1,0 +1,5 @@
+n 3 families incl empty 2 fan by rank {1: 1} equality {}
+n 4 families incl empty 16 fan by rank {1: 15} equality {1: 5}
+five-point old blocks 26 choices 130 avoidance tests 4290
+n 5 families incl empty 1024 fan by rank {1: 75, 2: 948} equality {1: 25, 2: 26}
+n 6 families incl empty 1048576 fan by rank {1: 260, 2: 20196} equality {1: 75, 2: 162}

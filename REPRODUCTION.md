@@ -1,5 +1,17 @@
 # Research archive reproduction
 
+## TUZA-29 archive and verified paper
+
+The [reproduction guide](verification/tuza-29/README.md) separates the two Lean projects. From a clean repository root, use Python 3.10 or later with assertions enabled and a C++17 compiler for the last command.
+
+```sh
+python3 -B verification/tuza-29/check.py
+python3 -B verification/tuza-overlap-three/examples/check.py
+python3 -B verification/tuza-29/finite.py
+```
+
+For a complete reproduction of the paper, extract the [exact standalone ZIP](verification/tuza-29/distribution/tuza-overlap-three-v1.zip?raw=1) in a new directory and follow the [paper guide](verification/tuza-overlap-three/README.md). Its manifest is specific to that extraction. Use the component commands in the monorepo. See [the campaign index](TUZA_29_ARCHIVE.md) for the distinct scope of the original results and [the previous root inventories](verification/tuza-29/release-at-08626af/README.md) for the earlier publication.
+
 ## Comprehensive TUZA-1–26 paper
 
 The [build guide](papers/tuza-1-26-synthesis/README.md) describes the canonical Markdown → citation-resolved Markdown/LaTeX → PDF process. It uses pinned Pandoc3.13, cache-only Tectonic0.17.0 and installed macOS Menlo; the font collection and all artifacts are hash-recorded. The paper build is tested in that pinned Mac environment. Mathematical reproduction is separately recorded in [the synthesis supplement](verification/tuza-1-26/README.md) and [the archive evidence](verification/tuza-20-26/README.md).
@@ -8,7 +20,7 @@ The [build guide](papers/tuza-1-26-synthesis/README.md) describes the canonical 
 python3 papers/tuza-1-26-synthesis/build.py --output ../tuza-1-26-paper-build
 ```
 
-Current edition: [TUZA-20–26 source builds and exact finite checks](#tuza-20-26). The earlier [TUZA-16–19 edition](#tuza-16-19) remains reproducible. Earlier sections below retain their dated publication scope. Current root inventories cover the full current tree and this release overlay; prior root inventories are preserved at [d4029fb](verification/tuza-16-19/release-at-d4029fb/README.md) and earlier editions.
+See the historical [TUZA-20–26 source builds and exact finite checks](#tuza-20-26). The earlier [TUZA-16–19 edition](#tuza-16-19) remains reproducible. Earlier sections below retain their dated publication scope. The root inventories cover the current tree and TUZA-29 changes. Earlier inventories include those at [d4029fb](verification/tuza-16-19/release-at-d4029fb/README.md) and earlier editions.
 
 <a id="tuza-1115-ordinary-proofs-and-exact-finite-checks"></a>
 

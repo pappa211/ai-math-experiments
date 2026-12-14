@@ -1,0 +1,7 @@
+# Live directions for the parent
+
+Pair two maxima P,Q, each of order k. Common packed edges C, red P-only, green Q-only, white neither. Every triangle missed by C has a red and a green edge, thus is private for at least one side. With s common triangles and p_j noncommon P rows meeting j edges of Q,
+   
+    |C|=2k+s+p₃−p₁.
+
+Identical for q_j. One does not have to buy all C. The bipartite conflict graph on rows has a perfect matching by optimality, including the single match per common row. First minimize |C|. A private swap in P must introduce at least as many Q contacts as it loses. Thus a private page for a P₂ row on its red edge must have two green legs. In K4-free graphs it replaces one contact on each of two distinct Q rows by one on each of two other distinct Q rows. Repetition across the two pairs would force the edge joining the tip and center, a K4. With Q fixed, secondarily maximize the sum of squares of the Q degrees. Then the number of d=3 at the two lost contacts plus the number of d=1 at the two new ones must be at least two. The all-doubles two-maximum case is treated with extra assumptions in the TUZA-28 continuation, investigations/cycle-closures/60. A maximum with no private rows has support meeting every triangle twice, and intersections of two such supports are covers. The unresolved case is where these methods cost more than twice the rank. Analyze the pair by matched exchanges and switchability. These are leads, not credited results.

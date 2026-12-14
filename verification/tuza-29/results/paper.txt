@@ -1,0 +1,20 @@
+Selected scientific results from the fresh standalone reproduction
+
+PASS manifest 139 files, SHA256SUMS d1d122df9a54f8bd9502c6bef65defe6f4e7da6d059cfa9fefb29b4356cd3009
+PASS 36 deletions, wheel, books, blow-up, modular graphs and witnesses
+PASS axiom reports 3
+PASS LeanChecker --fresh CheckA
+PASS axiom reports 3
+PASS LeanChecker --fresh CheckB
+PASS axiom reports 6
+PASS LeanChecker --fresh CheckHeavy
+PASS combined replay and dependency audit
+PASS declarations.tsv 4ccd40989138d267d790d30d8fd00f67927e90a4b18d570f167048ac3c42e761
+PASS modules.tsv 1c97d976d8228118c552cb8e80e511f453d388db8beddfd7baa9d8ff4a8fe163
+PASS axiom reports 916
+PASS combined replay and dependency audit
+PASS fresh project, three official replays, baseline and extended audits
+PASS manifest 139 files, SHA256SUMS d1d122df9a54f8bd9502c6bef65defe6f4e7da6d059cfa9fefb29b4356cd3009
+PASS complete reproduction
+MATCH main.pdf b9588b838358c3d192482db0cca5f80bd6247b813f9cdf41b07dcd67c19850ff
+MATCH main.tex 57dda87a513590dd2399a78d2d24333e097ad5b9fe8149038ae17a6eeeead628

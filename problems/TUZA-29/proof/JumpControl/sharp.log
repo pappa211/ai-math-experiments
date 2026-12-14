@@ -1,0 +1,6 @@
+66 faces, cost at most 19 ? None CacheInfo(hits=200163, misses=722038, maxsize=None, currsize=722038)
+All 66 single deletions lower the cost to 19.
+55 faces, packing of 13? None CacheInfo(hits=0, misses=12712, maxsize=None, currsize=12712)
+55 faces, cost at most 16 ? None CacheInfo(hits=10370, misses=35093, maxsize=None, currsize=35093)
+55 faces, cost at most 17 ? ('04', '05', '08', '19', '36', '02', '37', '17', '67', '24', '45', '68', '18', '13', '25', '78', '35') CacheInfo(hits=0, misses=18, maxsize=None, currsize=18)
+PASS  A 55-triple subfamily has rank 12 and cost 17.

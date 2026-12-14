@@ -1,0 +1,41 @@
+{
+  exteriorPairs: 5208,
+  markGraphs: 26174,
+  exceptionalCycles: 252,
+  fourOwnerCases: 7584
+}
+[
+  {
+    r: 1,
+    nP: 610,
+    nu: 5,
+    tau: 7,
+    Lmax: 1,
+    first: 1,
+    s: 4,
+    p: 1,
+    triangleInOpt: true
+  },
+  {
+    r: 2,
+    nP: 4950,
+    nu: 6,
+    tau: 9,
+    Lmax: 1,
+    first: 2,
+    s: 4,
+    p: 2,
+    triangleInOpt: false
+  },
+  {
+    r: 3,
+    nP: 36500,
+    nu: 7,
+    tau: 11,
+    Lmax: 1,
+    first: 3,
+    s: 4,
+    p: 3,
+    triangleInOpt: false
+  }
+]

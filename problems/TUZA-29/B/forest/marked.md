@@ -1,0 +1,26 @@
+# Rooted and labelled versions of the forest question
+
+For a set S of supported pairs, an induced forest is S-admissible when each component contains at most one occurrence of a side in S in all its members. Equivalently the forest stays acyclic on adding an extra root vertex adjacent at each such occurrence, counting a parallel pair of edges as a cycle. Here a supported pair means an edge of the shadow.
+
+**Sufficient open question.** If S is a set of purchases from one minimum cover of H, all at x and with their other endpoints independent in the shadow, does there exist an S-admissible induced forest of order τ(H)? It suffices to solve this for |S|≤2. The statement follows in particular if we can always select a distinct member for every purchase in that optimum, containing the purchase, such that the resulting induced graph is an S-admissible forest. We will call the latter the labelled question.
+
+Indeed a negative answer to the basic forest inequality produces a minimum failure of P as in target.md. Its two sides A,B belong to one minimum cover by the deletion calculation. Admissibility for this pair contradicts the failure. Or solve the forest inequality directly by taking S empty if the proposed assertion is universal. Either yields the full Tuza inequality.
+
+**What the recursion must do.** Let D be the tips adjacent to the leaves y of S by members xyu, and J the residual without the S sides. A chosen family of S rows in an admissible forest necessarily uses different leaf labels y and different tips u. Its other side pairs yu,xu are all distinct. An induced forest in J can be used with these rows and the root if and only if it is admissible for the set of all these pairs. To see this, all these rows are disjoint on pairs and join to the root. A J component with two contacts would make a cycle and with one or fewer contacts cannot do so. Thus a rooted rank obeys an exact recursion maximizing the number of chosen rows plus the new rooted rank in J over ordinary matchings in the bipartite link between leaves and tips. For a labelled solution the matching must saturate the leaves.
+
+In contrast any J cover D' leaves a bipartite graph on leaves and tips from the rows with xu,yu both unbought. The optimum cost of H is the minimum of |D'| plus the maximum matching size in that bipartite graph over all J covers D'. This follows by König's theorem with the spoke purchases, and purchases of further pairs can be included in D'. In particular, if S is in a minimum cover, then every cover D' of J with cost τ(J)+d leaves a matching of size at least |S|−d. The key gap is lifting this matching to an admissible forest. The next mark set need not be a star or part of a minimum cover, even if S was both. The equation for a general root can delete all rows having ≥2 marks (impossible choices) before proceeding.
+
+## Tests and failures
+
+Adapted the positive-clause algorithm in review/Selection/search.cpp, with the forest recursion merging components and suppressing every future row already touching two of the merged pieces. See label.cpp and the marked variants. Use the corresponding .py driver after compiling to scratch/ with its basename. The independent-star version is generated in scratch/ by study.py from plus.cpp. Run star.py in scratch from the campaign root. Thresholds can only cease to apply as the partial shadow grows, justifying positive pruning. The seven-point atlas scans found no counterexample to the labelled question with any independent star of purchases. starrandom.cpp additionally found none on 50,000 descending random critical samples on eight vertices (37,962,337 cover visits, duplicates allowed). These are exploratory searches, without a certificate of the enumeration.
+
+Two changes give small counterexamples, recorded to distinguish the quantifiers. For the following H and optimum C it is impossible to realize a labelled forest compatible with the extra row T, even though one side of T is absent. First example has no purchases of T sides and the second has one.
+ 
+    H 023 024 025 026 035 036 056 235 236 245 246 356
+    C 03 04 25 26 56    T 234
+    H 013 014 034 036 045 056 145 156 346
+    C 01 06 34 45 56    T 356
+
+These were returned by plus.cpp and bought.cpp. In both examples the labelled forest alone is possible. An independent direct checker is provided in checkmarks.py. The unlabelled inequality is unaffected.
+
+Even unlabelled rooted forest of size τ fails if the independent-leaf star condition is relaxed to a matching of two purchases with no shadow clique containing both. On H=012,013,014,024,123 take S=13,04. The marked endpoint sets have no common clique since 34 is absent. The maximum forest of size four must have both marks doubled. Every triple other than 012 uses one of the marks, while 012 meets all four such members. An admissible forest has at most two members. The cost is three since only the pair 01 occurs in three members and the two remaining members 024,123 have no common pair. The sides 13,04,01 suffice. Thus even having the two centers 3,4 independent does not by itself solve the general recursion. See rooted.py and root6.log for the initial small search. The more general assertion is retired.

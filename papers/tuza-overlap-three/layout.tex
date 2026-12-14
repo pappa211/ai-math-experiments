@@ -1,0 +1,58 @@
+% Layout for the canonical Markdown manuscript
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,hmargin=28mm,top=25mm,bottom=24mm,headheight=14pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,enumitem,xcolor}
+\usepackage[expansion=false]{microtype}
+\definecolor{accent}{HTML}{145B62}
+\definecolor{deep}{HTML}{153249}
+\definecolor{grey}{HTML}{495968}
+\usepackage[unicode,bookmarksopen,bookmarksopenlevel=1,colorlinks=true,
+  linkcolor=accent,urlcolor=accent]{hyperref}
+\hypersetup{pdftitle={@@TITLE@@},pdfauthor={@@AUTHOR@@},
+  pdfsubject={Triangle packings and edge covers in finite simple graphs},
+  pdfkeywords={Tuza conjecture, book size, triangle transversals, graph theory, Lean 4}}
+\pagestyle{plain}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}%
+ {-16pt plus -3pt minus -3pt}{6pt plus 1pt minus 1pt}%
+ {\normalfont\color{deep}\Large\bfseries\raggedright}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}%
+ {-12pt plus -2pt minus -1pt}{3pt plus 1pt}%
+ {\normalfont\color{accent}\large\bfseries\raggedright}}
+\def\ps@paper{
+  \def\@oddhead{\small\rmfamily\color{grey}@@AUTHOR@@\hfil Triangle packings and local multiplicity}%
+  \let\@evenhead\@oddhead
+  \def\@oddfoot{\hfil\small\rmfamily\color{deep}\thepage\hfil}%
+  \let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{paper}
+\setcounter{secnumdepth}{-1}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 0.8pt minus 0.5pt}
+\setlength{\emergencystretch}{1.65em}
+\setlist{leftmargin=1.8em,topsep=2pt,itemsep=3pt,parsep=0pt}
+\setlist[itemize]{label={\color{accent}\small\textbullet}}
+\setlist[enumerate]{font=\bfseries\color{accent}}
+\providecommand{\tightlist}{\setlength{\itemsep}{1.5pt}\setlength{\parskip}{0pt}}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\renewcommand{\square}{\mathord{\vcenter{\hbox{\setlength{\fboxsep}{.25em}\fbox{}}}}}
+\begin{document}
+\thispagestyle{plain}
+{\rmfamily\bfseries\large\color{accent}@@AUTHOR@@\par}
+\vspace{3pt}
+{\color{accent}\hrule height .8pt}
+\vspace{8pt}
+{\raggedright\fontsize{22}{25.5}\selectfont\bfseries\color{deep}@@HEAD@@\par}
+\vspace{5pt}
+{\small\setlength{\parskip}{5pt}
+@@ABSTRACT@@\par
+{\color{grey}@@DISCLOSURE@@\par}}
+\vspace{3pt}
+{\color{grey}\hrule height .3pt}
+@@BODY@@
+\end{document}

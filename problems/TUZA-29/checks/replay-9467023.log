@@ -1,0 +1,239 @@
+Lean 4.33.1, compiler 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+1f84049c8080a38f75e1cdc837a082958172fd03023fdb00d6d15498e4977fe9  ReplayExact.lean
+def Tuza.triangles.{u_1} : {V : Type u_1} → [Fintype V] → [DecidableEq V] → SimpleGraph V → Finset (Finset V) :=
+fun {V} [Fintype V] [DecidableEq V] G => G.cliqueFinset 3
+def Tuza.edges.{u_1} : {V : Type u_1} → Finset V → Finset (Finset V) :=
+fun {V} s => Finset.powersetCard 2 s
+def Tuza.Packing.{u_1} : {V : Type u_1} → Finset (Finset V) → Finset (Finset V) → Prop :=
+fun {V} F P => P ⊆ F ∧ Independent P
+def Tuza.Independent.{u_1} : {V : Type u_1} → Finset (Finset V) → Prop :=
+fun {V} P => ∀ s ∈ P, ∀ t ∈ P, s ≠ t → Disjoint (edges s) (edges t)
+def Tuza.Covers.{u_1} : {V : Type u_1} → Finset (Finset V) → Finset (Finset V) → Prop :=
+fun {V} F C => ∀ t ∈ F, ∃ e ∈ C, e ∈ edges t
+def Tuza.nu.{u_1} : {V : Type u_1} → Finset (Finset V) → ℕ :=
+fun {V} F => (Finset.filter Independent F.powerset).sup Finset.card
+def Tuza.tau.{u_1} : {V : Type u_1} → Finset (Finset V) → ℕ :=
+fun {V} F => sInf {n | ∃ C, Covers F C ∧ C.card = n}
+def Tuza.Campaign.cut.{u_1} : {V : Type u_1} → [DecidableEq V] → SimpleGraph V → Finset (Finset V) → SimpleGraph V :=
+fun {V} [DecidableEq V] G A => { Adj := fun u v => G.Adj u v ∧ {u, v} ∉ A, symm := ⋯, loopless := ⋯ }
+def Tuza.Campaign.Blocker.{u_1} : {V : Type u_1} → [Fintype V] → [DecidableEq V] → SimpleGraph V → V → V → V → Prop :=
+fun {V} [Fintype V] [DecidableEq V] L a b x =>
+  a ≠ b ∧ L.Adj a x ∧ L.Adj b x ∧ ¬L.Adj a b ∧ Tight L ∧ rank (cut L (marks a b x)) < rank L
+def Tuza.Campaign.Smallest.{u_1} : {V : Type u_1} → [Fintype V] → [DecidableEq V] → SimpleGraph V → V → V → V → Prop :=
+fun {V} [Fintype V] [DecidableEq V] L a b x => Blocker L a b x ∧ ∀ K < L, ¬∃ u v w, Blocker K u v w
+Tuza.graph_min_cover.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) :
+  ∃ C, Covers (triangles G) C ∧ C.card = tau (triangles G) ∧ ∀ e ∈ C, G.IsNClique 2 e
+Tuza.Campaign.failure_from_any_triangle.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} {a b x : V}
+  (bad : Ordinary G) (ab : G.Adj a b) (ax : G.Adj a x) (bx : G.Adj b x) : Blocker (cut G {{a, b}}) a b x
+Tuza.Campaign.marked_minimum.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}
+  (fail : ¬TuzaBound G) : ∃ L < G, ∃ a b x, Smallest L a b x
+Tuza.Campaign.marked_residual.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {L : SimpleGraph V} {a b x : V}
+  (h : Blocker L a b x) : Tight (cut L (marks a b x)) ∧ rank (cut L (marks a b x)) + 1 = rank L
+Tuza.Campaign.cut_limit.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {L : SimpleGraph V} {a b x : V}
+  {P D : Finset (Finset V)} (h : Smallest L a b x) (proper : cut L D < L) (off : Disjoint D (marks a b x))
+  (hp : Packing (triangles (cut L (marks a b x))) P) (inside : support P ⊆ D) :
+  cost (cut L D) + 2 * P.card + 1 ≤ 2 * rank L
+Tuza.Campaign.packing_cut_limit.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {L : SimpleGraph V} {a b x : V}
+  {P : Finset (Finset V)} (h : Smallest L a b x) (hp : Packing (triangles (cut L (marks a b x))) P) (pos : P.Nonempty) :
+  cost (cut L (support P)) + 2 * P.card + 1 ≤ 2 * rank L
+Tuza.Campaign.triangle_defect.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {L : SimpleGraph V} {a b x : V}
+  {t : Finset V} (h : Smallest L a b x) (ht : t ∈ triangles (cut L (marks a b x))) :
+  rank (cut L (edges t)) + 1 = rank L ∧ cost (cut L (edges t)) + 1 = 2 * rank (cut L (edges t))
+Tuza.Campaign.edge_defect.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {L : SimpleGraph V} {a b x : V}
+  (h : Smallest L a b x) {u v : V} (huv : L.Adj u v) :
+  cost (cut L {{u, v}}) + 1 = 2 * rank L ∧ rank (cut L {{u, v}}) = rank L
+Tuza.Campaign.attainable_page.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {L : SimpleGraph V} {a b x : V}
+  (h : Smallest L a b x) {u v w : V} (m : {u, v} ∈ marks a b x) (uv : L.Adj u v) (uw : (cut L (marks a b x)).Adj u w)
+  (vw : (cut L (marks a b x)).Adj v w) : rank (cut (cut L (marks a b x)) (marks u v w)) + 1 = rank L
+Tuza.Campaign.tuza_of_no_smallest.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V]
+  (no : ∀ (J : SimpleGraph V) (u v w : V), ¬Smallest J u v w) (G : SimpleGraph V) :
+  tau (triangles G) ≤ 2 * nu (triangles G)
+'Tuza.graph_min_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tuza.Campaign.failure_from_any_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tuza.Campaign.marked_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tuza.Campaign.marked_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tuza.Campaign.cut_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tuza.Campaign.packing_cut_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tuza.Campaign.triangle_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tuza.Campaign.edge_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tuza.Campaign.attainable_page' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tuza.Campaign.tuza_of_no_smallest' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Tuza.Family.Jump.{u_1} : {V : Type u_1} → Finset (Finset V) → Prop :=
+fun {V} F => F.Nonempty ∧ ∀ K ⊆ F, nu K < nu F → tau K + 3 ≤ tau F
+def Tuza.Family.TightJump.{u_1} : {V : Type u_1} → Finset (Finset V) → Prop :=
+fun {V} F => Triangles F ∧ tau F = 2 * nu F ∧ Jump F
+def Tuza.Family.Good.{u_1} : {V : Type u_1} → (Finset (Finset V) → Prop) → Finset (Finset V) → Prop :=
+fun {V} D F => Bounded F ∧ (tau F = 2 * nu F → D F)
+structure Tuza.Family.Lifting.{u_1} {V : Type u_1} [DecidableEq V] (D : Finset (Finset V) → Prop) : Prop
+number of parameters: 3
+fields:
+  Tuza.Family.Lifting.empty : D ∅
+  Tuza.Family.Lifting.extend : ∀ {K F : Finset (Finset V)},
+      Triangles F → K ⊆ F → D K → tau K = 2 * nu K → nu K = nu F → D F ∧ Bounded F
+  Tuza.Family.Lifting.neighbor : ∀ {F : Finset (Finset V)},
+      Triangles F →
+        Critical F → tau F = 2 * nu F → (∀ K ⊂ F, Good D K) → (∃ K ⊆ F, nu K + 1 = nu F ∧ tau K = 2 * nu K) → D F
+constructor:
+  Tuza.Family.Lifting.mk.{u_1} {V : Type u_1} [DecidableEq V] {D : Finset (Finset V) → Prop} (empty : D ∅)
+    (extend : ∀ {K F : Finset (Finset V)}, Triangles F → K ⊆ F → D K → tau K = 2 * nu K → nu K = nu F → D F ∧ Bounded F)
+    (neighbor :
+      ∀ {F : Finset (Finset V)},
+        Triangles F →
+          Critical F → tau F = 2 * nu F → (∀ K ⊂ F, Good D K) → (∃ K ⊆ F, nu K + 1 = nu F ∧ tau K = 2 * nu K) → D F) :
+    Lifting D
+def Tuza.Family.StepDown.{u_1} : {V : Type u_1} → (Finset (Finset V) → Prop) → Prop :=
+fun {V} D =>
+  ∀ (F : Finset (Finset V)),
+    Triangles F → F.Nonempty → D F → tau F = 2 * nu F → ∃ K ⊆ F, nu K + 1 = nu F ∧ tau K = 2 * nu K
+Tuza.Family.drop_at_most_three.{u_1} {V : Type u_1} [DecidableEq V] {F : Finset (Finset V)} {T : Finset V}
+  (f : Triangles F) (ht : T ∈ F) : nu (outside F (edges T)) < nu F ∧ tau F ≤ tau (outside F (edges T)) + 3
+Tuza.Family.strict_profile.{u_1} {V : Type u_1} [DecidableEq V] {F : Finset (Finset V)} (m : StrictMin F) :
+  tau F = 2 * nu F + 1 ∧ Critical F ∧ Jump F
+Tuza.Family.strict_residual.{u_1} {V : Type u_1} [DecidableEq V] {F : Finset (Finset V)} {T : Finset V}
+  (m : StrictMin F) (ht : T ∈ F) :
+  have R := outside F (edges T);
+  nu R + 1 = nu F ∧ tau R = 2 * nu R
+Tuza.Family.jump_avoid_two.{u_1} {V : Type u_1} [DecidableEq V] {F : Finset (Finset V)} (f : Triangles F) (j : Jump F)
+  (A : Finset (Finset V)) (a : A.card ≤ 2) : ∃ P, Packing F P ∧ P.card = nu F ∧ Disjoint (support P) A
+Tuza.Family.jump_buy.{u_1} {V : Type u_1} [DecidableEq V] {F : Finset (Finset V)} (f : Triangles F) (j : Jump F)
+  (A : Finset (Finset V)) (a : A.card ≤ 3) (drop : nu (outside F A) < nu F) :
+  tau (outside F A) + 3 = tau F ∧ ∃ C, Covers F C ∧ C.card = tau F ∧ A ⊆ C
+Tuza.Family.jump_all_sides.{u_1} {V : Type u_1} [DecidableEq V] {F : Finset (Finset V)} {T : Finset V} (f : Triangles F)
+  (j : Jump F) (ht : T ∈ F) : ∃ C, Covers F C ∧ C.card = tau F ∧ edges T ⊆ C
+Tuza.Family.tight_jump_residual.{u_1} {V : Type u_1} [DecidableEq V] {F : Finset (Finset V)} {T : Finset V}
+  (h : TightJump F) (good : ∀ K ⊆ F, Bounded K) (ht : T ∈ F) :
+  have R := outside F (edges T);
+  nu R + 1 = nu F ∧ tau R + 1 = 2 * nu R
+Tuza.Family.shrink_bad.{u_1} {V : Type u_1} [DecidableEq V] {F : Finset (Finset V)} {D : Finset (Finset V) → Prop}
+  (lift : Lifting D) (f : Triangles F) (bad : ¬Good D F) : ∃ H ⊆ F, TightJump H ∧ Critical H ∧ ¬D H ∧ ∀ K ⊂ H, Good D K
+Tuza.Family.threshold_iff.{u_1} {V : Type u_1} [DecidableEq V] {D : Finset (Finset V) → Prop} (lift : Lifting D)
+  (step : StepDown D) : (∀ (F : Finset (Finset V)), Triangles F → Good D F) ↔ ∀ (F : Finset (Finset V)), ¬TightJump F
+Tuza.Family.graph_by_tight_jump.{u_1} {V : Type u_1} [DecidableEq V] {D : Finset (Finset V) → Prop} [Fintype V]
+  (lift : Lifting D) (no : ∀ (F : Finset (Finset V)), Critical F → ¬TightJump F) (G : SimpleGraph V) :
+  tau (triangles G) ≤ 2 * nu (triangles G)
+Tuza.Family.graph_by_strict_jump.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V]
+  (no : ∀ (F : Finset (Finset V)), Triangles F → Critical F → tau F = 2 * nu F + 1 → ¬Jump F) (G : SimpleGraph V) :
+  tau (triangles G) ≤ 2 * nu (triangles G)
+'Tuza.Family.drop_at_most_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tuza.Family.strict_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tuza.Family.strict_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tuza.Family.jump_avoid_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tuza.Family.jump_buy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tuza.Family.jump_all_sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tuza.Family.tight_jump_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tuza.Family.shrink_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tuza.Family.threshold_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tuza.Family.graph_by_tight_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tuza.Family.graph_by_strict_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Tuza.Label.Opt.{u_1} : {V : Type u_1} →
+  [DecidableEq V] → Finset (Finset V) → Finset (Finset V) → (Finset V → ℝ) → Prop :=
+fun {V} [DecidableEq V] F C w =>
+  C ⊆ support F ∧ Covers F C ∧ ∀ (D : Finset (Finset V)), Covers F D → ∑ c ∈ C, w c ≤ ∑ d ∈ D, w d
+def Tuza.Label.Price.{u_1} : {V : Type u_1} →
+  Finset (Finset V) → Finset (Finset V) → (Finset V → ℝ) → (Finset V → ℝ) → Prop :=
+fun {V} F C a y => ∀ T ∈ F, ∀ c ∈ C, c ∈ edges T → a c + y c ≤ ∑ e ∈ edges T, y e
+def Tuza.Label.Represents.{u_1} : {V : Type u_1} →
+  Finset (Finset V) → Finset (Finset V) → (Finset V → Finset V) → Prop :=
+fun {V} F C r => ∀ c ∈ C, r c ∈ F ∧ c ∈ edges (r c)
+def Tuza.Label.load.{u_1} : {V : Type u_1} →
+  [DecidableEq V] → Finset (Finset V) → (Finset V → ℝ) → (Finset V → Finset V) → Finset V → ℝ :=
+fun {V} [DecidableEq V] C w r e => ∑ c ∈ C, if e ∈ edges (r c) then w c else 0
+def Tuza.Label.Layer.{u_1} : {V : Type u_1} → [DecidableEq V] → Finset (Finset V) → Finset (Finset V) → Prop :=
+fun {V} [DecidableEq V] F D => ∃ r, Represents F D r ∧ Set.InjOn r ↑D ∧ Packing F (Finset.image r D)
+def Tuza.Label.Layers.{u_1} : {V : Type u_1} → [DecidableEq V] → Finset (Finset V) → Finset (Finset V) → Prop :=
+fun {V} [DecidableEq V] F C => ∃ D ⊆ C, Layer F D ∧ Layer F (C \ D)
+def Tuza.Label.LayerPrices.{u_1} : {V : Type u_1} → [DecidableEq V] → Finset (Finset V) → Finset (Finset V) → Prop :=
+fun {V} [DecidableEq V] F C =>
+  ∀ (a : Finset V → ℝ), (∀ (c : Finset V), 0 ≤ a c) → ∃ D ⊆ C, Layer F D ∧ ∑ c ∈ C, a c ≤ 2 * ∑ c ∈ D, a c
+Tuza.Label.quadrature (s : Finset ℝ) (hn : ∀ r ∈ s, 0 ≤ r) : ∃ L, Label.Good L ∧ ∀ r ∈ s, L (bar r) = r
+Tuza.Label.half_cut.{u_1} {V : Type u_1} [Fintype V] (C : Finset (Finset V)) (h : ∀ e ∈ C, e.card = 2)
+  (g : Finset V → ℝ) : ∃ χ, ∑ e ∈ C, g e ≤ 2 * ∑ e ∈ C, if Cross χ e then g e else 0
+Tuza.Label.threshold_cover.{u_1} {V : Type u_1} [DecidableEq V] {F C : Finset (Finset V)} {a y : Finset V → ℝ}
+  (f : Triangles F) (cov : Covers F C) (p : Price F C a y) (χ : V → Bool) (t : ℝ) (ht : 0 ≤ t) :
+  Covers F (C \ Finset.filter (Drop χ a y t) C ∪ {e ∈ support F \ C | t < y e})
+Tuza.Label.price_bound.{u_1} {V : Type u_1} [DecidableEq V] {F C : Finset (Finset V)} {w a y : Finset V → ℝ} [Fintype V]
+  (f : Triangles F) (opt : Opt F C w) (p : Price F C a y) (hy : ∀ (e : Finset V), 0 ≤ y e) :
+  ∑ c ∈ C, w c * max 0 (a c - y c) ≤ 2 * ∑ e ∈ support F \ C, w e * y e
+Tuza.Label.scalar_alternative.{u_1} {A : Type u_1} (S : Finset A) (d f : A → ℝ)
+  (h : ∀ (t : ℝ), 0 ≤ t → ∃ z ∈ S, f z + d z * t ≤ 0) :
+  (∃ z ∈ S, d z ≤ 0 ∧ f z ≤ 0) ∨ ∃ x ∈ S, ∃ z ∈ S, 0 < d x ∧ d z < 0 ∧ -d z * f x + d x * f z ≤ 0
+Tuza.Label.finite_mixture.{u_1, u_2} {I : Type u_1} {A : Type u_2} [Fintype I] [Fintype A] (P : A → Prop)
+  (l : A → I → ℝ) (b : I → ℝ)
+  (good : ∀ (y : I → ℝ), (∀ (i : I), 0 ≤ y i) → ∃ a, P a ∧ ∑ i, l a i * y i ≤ ∑ i, b i * y i) :
+  ∃ J x p a, (∀ (j : J), 0 ≤ p j) ∧ ∑ j, p j = 1 ∧ (∀ (j : J), P (a j)) ∧ ∀ (i : I), ∑ j, p j * l (a j) i ≤ b i
+Tuza.Label.weighted_representation.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] {F C : Finset (Finset V)}
+  {w : Finset V → ℝ} (f : Triangles F) (opt : Opt F C w) (hw : ∀ (e : Finset V), 0 ≤ w e) :
+  ∃ J x p r,
+    (∀ (j : J), 0 ≤ p j) ∧
+      ∑ j, p j = 1 ∧ (∀ (j : J), Represents F C (r j)) ∧ ∀ (e : Finset V), ∑ j, p j * load C w (r j) e ≤ 2 * w e
+Tuza.Label.unit_representation.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] {F C : Finset (Finset V)}
+  (f : Triangles F) (sub : C ⊆ support F) (cov : Covers F C) (sz : C.card = tau F) :
+  ∃ J x p r,
+    (∀ (j : J), 0 ≤ p j) ∧
+      ∑ j, p j = 1 ∧ (∀ (j : J), Represents F C (r j)) ∧ ∀ (e : Finset V), ∑ j, p j * load C (fun x => 1) (r j) e ≤ 2
+Tuza.Label.layers_price.{u_1} {V : Type u_1} [DecidableEq V] {F C : Finset (Finset V)} (h : Layers F C) :
+  LayerPrices F C
+Tuza.Label.graph_by_layers.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] (G : SimpleGraph V)
+  (h : ∃ C, Covers (triangles G) C ∧ Layers (triangles G) C) : tau (triangles G) ≤ 2 * nu (triangles G)
+Tuza.Label.graph_by_prices.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] (G : SimpleGraph V)
+  (h : ∃ C, Covers (triangles G) C ∧ LayerPrices (triangles G) C) : tau (triangles G) ≤ 2 * nu (triangles G)
+'Tuza.Label.quadrature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tuza.Label.half_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tuza.Label.threshold_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tuza.Label.price_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tuza.Label.scalar_alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tuza.Label.finite_mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tuza.Label.weighted_representation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tuza.Label.unit_representation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tuza.Label.layers_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tuza.Label.graph_by_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tuza.Label.graph_by_prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+audited 32 transitive reports
+797e09e89ac42b02530243966c2178308fe1fe1b77cc1262d3faf0cd3855dadc  Tuza/Basic.lean
+replaying exactly Tuza.Basic through installed replayFromImports
+PASS exact replay Tuza.Basic
+fae56ae3c9925cba519efd2b7e47f80c4603b960d85cc76bcf6085a9be956b8a  Tuza/Graph.lean
+replaying exactly Tuza.Graph through installed replayFromImports
+PASS exact replay Tuza.Graph
+5a326566c40affd84c60cb57798ae456c03f3c7cce01a85542f3b8062fe20514  Research/Base.lean
+replaying exactly Research.Base through installed replayFromImports
+PASS exact replay Research.Base
+1f54ba653105cf782daf32a0024a9c9b50be75cacd6e6aaf4444a01da2a3e7de  Research/Pair.lean
+replaying exactly Research.Pair through installed replayFromImports
+PASS exact replay Research.Pair
+67915836a30789f1fc3b94d8842d1583a1c782da1b3399734088715297125f20  Research/Descent.lean
+replaying exactly Research.Descent through installed replayFromImports
+PASS exact replay Research.Descent
+f01de41778425b4e490d20ffb530174273be1cd2a362e055063b10bc361dfe5d  Research/Family.lean
+replaying exactly Research.Family through installed replayFromImports
+PASS exact replay Research.Family
+b2e06e46cba6e215a5649522baeab3b3ce6e09de6414e8722e11be35d3c87784  Research/Threshold.lean
+replaying exactly Research.Threshold through installed replayFromImports
+PASS exact replay Research.Threshold
+24a8e6e61a27d34f9493147aacea657cdb06d70b9028b8cc29e6340374f4c015  Research/Integrate.lean
+replaying exactly Research.Integrate through installed replayFromImports
+PASS exact replay Research.Integrate
+1b5a860b091b75387b4db04610e3ceee66c5a4f54f688362d27caf13078e2693  Research/Cut.lean
+replaying exactly Research.Cut through installed replayFromImports
+PASS exact replay Research.Cut
+f8507cbc9664a1b02cb5b2568de4cdcbfd84898047010cf81d5bdab8afc160cf  Research/Select.lean
+replaying exactly Research.Select through installed replayFromImports
+PASS exact replay Research.Select
+b6e436ac64a982adc9bd28024d3ad60f89fba227cb56e0399cd7605dc269bf1a  Research/Price.lean
+replaying exactly Research.Price through installed replayFromImports
+PASS exact replay Research.Price
+9e3db896d94d9268c6e3928546c3a8192ee782800b21719ff5a313f66b3b0a42  Research/Separation.lean
+replaying exactly Research.Separation through installed replayFromImports
+PASS exact replay Research.Separation
+1e5ce138a99d0050c0538c2e77e6aaed8e0358dcf7fdf65a1f4d6a457789057a  Research/Convex.lean
+replaying exactly Research.Convex through installed replayFromImports
+PASS exact replay Research.Convex
+6ce86b7de78620959d8e6e16c8119ba65d75147c1021d1ad48bc3a289267b89b  Research/Representative.lean
+replaying exactly Research.Representative through installed replayFromImports
+PASS exact replay Research.Representative
+7059b2ccb19189c64ead6f9a5e37d4546f8ef5a27b1db9c181693c01f4678616  Research/Layers.lean
+replaying exactly Research.Layers through installed replayFromImports
+PASS exact replay Research.Layers
+c38a6d0182643ed191698697524b5b2fe57d3434d694dbc62ba32ba1213360fb  Research.lean
+replaying exactly Research through installed replayFromImports
+PASS exact replay Research

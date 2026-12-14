@@ -1,0 +1,6 @@
+t=3 cone=0 v=5 rows=5 shadow=9 comp=1 pb=24 low=1 leaf=3 bad=0 tf=0 245 247 257 345 357
+t=3 cone=0 v=5 rows=5 shadow=10 comp=0 pb=20 low=1 leaf=5 bad=0 tf=0 123 125 137 257 357
+t=3 cone=0 v=5 rows=5 shadow=9 comp=2 pb=27 low=1 leaf=4 bad=1 tf=1 126 127 136 167 236
+t=3 cone=1 v=6 rows=5 shadow=10 comp=0 pb=20 low=1 leaf=5 bad=0 tf=0 135 136 145 147 167
+t=5 cone=0 v=7 rows=9 shadow=15 comp=0 pb=23 low=1 leaf=4 bad=0 tf=1 126 127 167 245 247 257 356 357 367
+n=8 connected=9172 near=11 profiles=5

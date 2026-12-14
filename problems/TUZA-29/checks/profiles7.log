@@ -1,0 +1,11 @@
+t=5 cone=0 v=7 rows=9 shadow=15 comp=1 pb=31 low=1 leaf=6 bad=0 tf=3 012 014 024 035 036 045 056 145 345
+t=3 cone=1 v=6 rows=5 shadow=10 comp=0 pb=20 low=1 leaf=5 bad=0 tf=0 025 026 034 036 045
+t=3 cone=0 v=5 rows=5 shadow=10 comp=0 pb=20 low=1 leaf=5 bad=0 tf=0 013 024 034 123 124
+t=5 cone=0 v=7 rows=9 shadow=15 comp=0 pb=31 low=1 leaf=6 bad=0 tf=3 024 045 125 126 134 145 156 245 345
+t=3 cone=0 v=5 rows=5 shadow=9 comp=1 pb=24 low=1 leaf=3 bad=0 tf=0 034 035 056 346 356
+t=3 cone=0 v=5 rows=5 shadow=9 comp=2 pb=27 low=1 leaf=4 bad=1 tf=1 124 125 135 145 345
+t=5 cone=0 v=7 rows=10 shadow=16 comp=1 pb=36 low=1 leaf=8 bad=0 tf=2 012 023 026 123 126 236 256 345 346 356
+t=5 cone=0 v=6 rows=11 shadow=14 comp=1 pb=29 low=1 leaf=3 bad=0 tf=8 012 013 015 024 034 123 124 125 134 145 234
+t=5 cone=0 v=7 rows=10 shadow=16 comp=0 pb=26 low=1 leaf=7 bad=0 tf=1 012 023 026 123 126 234 246 345 346 356
+t=3 cone=1 v=5 rows=6 shadow=10 comp=4 pb=30 low=1 leaf=6 bad=0 tf=0 123 134 135 234 235 345
+n=7 connected=79540 near=470 profiles=10

@@ -2,13 +2,31 @@
 
 **AI-developed mathematical research — AI Math Experiments**
 
+## [Read the verified paper](papers/tuza-overlap-three/main.md)
+
+**[Two cases of Tuza’s triangle packing–covering conjecture under local multiplicity bounds](papers/tuza-overlap-three/main.pdf)** · AI Math Experiments · 21 pages
+
+Theorem A allows four-cliques and requires at most three triangles per edge. Theorem B excludes four-cliques and needs that cap only on the edges of one maximum-cardinality packing. Both count triangles in the original graph. Corollary 9.1 covers four-clique-free graphs with at most two edges above the cap, or any number if deleting them all preserves the packing number.
+
+[Paper files](papers/tuza-overlap-three/) · [PDF](papers/tuza-overlap-three/main.pdf) · [Lean proofs](problems/TUZA-29A/) · [Proof map](papers/tuza-overlap-three/PROOF_MAP.md) · [Verification and examples](verification/tuza-overlap-three/) · [Download the exact ZIP](verification/tuza-29/distribution/tuza-overlap-three-v1.zip?raw=1) · [Reproduce](verification/tuza-29/README.md)
+
+## [Explore the full TUZA-29 research archive](TUZA_29_ARCHIVE.md)
+
+Follow the [paused campaign](problems/TUZA-29/PAUSE.md) from the original ordinary arguments to the separately [replayed weighted fractional theorem](problems/TUZA-29/Research/Representative.lean#L72). The [working record](problems/TUZA-29/) includes conditional reductions, failed approaches, finite certificates and [unfinished restoration](problems/TUZA-29/INTERRUPTED.md). The paper’s Lean assurance applies to its specified formal statements and dependencies. The archive has [its own evidence](verification/tuza-29/README.md), [corrections](problems/TUZA-29/SCOPE.md) and [source manifest](problems/TUZA-29-SOURCE_MANIFEST.json).
+
+**Research disclosure.** AI systems developed and reviewed the mathematics. The human participant set objectives and coordinated the experiment. No human peer review has taken place. No historical priority is claimed. **This work does not settle unrestricted Tuza.** TUZA-29 remains paused.
+
+## Earlier publications through TUZA-26
+
+The TUZA-1–26 synthesis and TUZA-20–26 archive remain separate historical resources. TUZA-27 and TUZA-28 are outside this publication.
+
 **Comprehensive paper: [Structural Results, Reductions, and Obstructions for Tuza’s Triangle Packing–Covering Conjecture: A Synthesis of TUZA-1–26](papers/tuza-1-26-synthesis/main.md).**
 
 [PDF](papers/tuza-1-26-synthesis/main.pdf) · [Canonical manuscript](papers/tuza-1-26-synthesis/manuscript.md) · [Editable LaTeX](papers/tuza-1-26-synthesis/main.tex) · [638-record claim ledger](papers/tuza-1-26-synthesis/CLAIM_LEDGER.md) · [Build and evidence guide](papers/tuza-1-26-synthesis/README.md).
 
 The thematic paper includes extended project proofs and Appendices A–G. Its source baseline is the published TUZA-20–26 archive at `e04d2b5`; the supplement explicitly clarifies that the final ordinary four-branch theorem is a minimum-CS closed-link exclusion. Universal WKE and its constructive signed-defect survivor retain the historical 5375 finite witnesses. Fresh, inherited, formal, ordinary and finite evidence remain distinct.
 
-**Current archive: [TUZA-20–26](TUZA_20_26_ARCHIVE.md). Research series paused; unrestricted Tuza remains unresolved.**
+**Historical archive through [TUZA-20–26](TUZA_20_26_ARCHIVE.md).**
 
 The [17 November research guide](RESEARCH_STATUS_2026-11-17.md) records the final restoration, forest-cover and conditional core results, their verification limits, and the unresolved endpoint. [Archive index](TUZA_20_26_ARCHIVE.md) · [Source inventory](verification/tuza-20-26/MISSION_INVENTORY.json) · [Source dispositions](problems/TUZA-20-26-SOURCE_MANIFEST.json) · [Verification and reviews](verification/tuza-20-26/README.md).
 
@@ -18,7 +36,7 @@ Historical latest report through TUZA-19: **[TUZA-16–19: Global Proof Routes, 
 
 **Unrestricted Tuza remains unresolved.** The continuation establishes an original-packing common-vertex cover theorem, a four-branch WKE/core reduction, quantitative normalization equivalences, and precise obstructions to proposed proof mechanisms. None is an unrestricted solution. Ordinary proofs, external inputs, exact finite checks, solver-only results and finite Lean coverage are kept distinct.
 
-**Start here:** [Current research guide](RESEARCH_STATUS_2026-11-17.md) · [Cross-programme statement/evidence ledger](papers/tuza-1-26-synthesis/CLAIM_LEDGER.md) · [Ordinary proofs](ORDINARY_PROOF_INDEX.md) · [Status/provenance](STATUS_AND_PROVENANCE.md) · [Reproduction](REPRODUCTION.md#tuza-16-19).
+**Earlier navigation** · [Research guide through TUZA-26](RESEARCH_STATUS_2026-11-17.md) · [Cross-programme statement/evidence ledger](papers/tuza-1-26-synthesis/CLAIM_LEDGER.md) · [Ordinary proofs](ORDINARY_PROOF_INDEX.md) · [Status/provenance](STATUS_AND_PROVENANCE.md) · [Reproduction](REPRODUCTION.md#tuza-16-19).
 
 The [TUZA-11–15 paper](papers/tuza-11-15-research-summary/main.md) ([PDF](papers/tuza-11-15-research-summary/main.pdf)) remains a separate historical publication. It classifies equality for mad<7; Puleo previously proved that inequality. Earlier [TUZA-07–10](papers/tuza-further-investigations/main.md), [five-degenerate](papers/tuza-five-degenerate/main.md), and restoration reports retain their original results and links.
 

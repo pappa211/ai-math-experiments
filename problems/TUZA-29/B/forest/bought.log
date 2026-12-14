@@ -1,0 +1,13 @@
+atlas n 7 k 0 count 1
+PASS n=7 k=0 covers=1 feasibleNonempty=0 nodes=0 forced=0 selectionPrunes=0 calls=0
+atlas n 7 k 1 count 1
+PASS n=7 k=1 covers=1 feasibleNonempty=1 nodes=6 forced=0 selectionPrunes=5 calls=51
+atlas n 7 k 2 count 2
+PASS n=7 k=2 covers=2 feasibleNonempty=2 nodes=75 forced=2 selectionPrunes=59 calls=1494
+atlas n 7 k 3 count 5
+PASS n=7 k=3 covers=5 feasibleNonempty=5 nodes=897 forced=31 selectionPrunes=683 calls=31393
+atlas n 7 k 4 count 10
+PASS n=7 k=4 covers=10 feasibleNonempty=10 nodes=9852 forced=478 selectionPrunes=7363 calls=456691
+atlas n 7 k 5 count 21
+bad mark 33 mask 1245184
+COUNTER n=7 k=5 C=1343521 A=4315961862
